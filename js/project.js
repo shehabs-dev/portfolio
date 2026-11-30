@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       <div><dt>Stack</dt><dd>${esc(p.stack.join(", "))}</dd></div>
     </dl>
     ${links?`<div class="cta-row">${links}</div>`:""}
-    ${p.cover?`<figure class="cs-cover"><img src="${asset(p.cover)}" alt="${esc(p.name)} screens" width="1200" height="690"></figure>`:""}
+    ${p.cover?`<figure class="cs-cover"><img src="${asset(p.cover)}" alt="${esc(p.name)} screens" width="1200" height="675" data-zoom data-caption="${esc(p.name)}" tabindex="0" role="button" aria-label="Open ${esc(p.name)} cover image"></figure>`:""}
   </div></header>
   <div class="container cs-body">
     <section><h2>Overview</h2><p>${esc(p.overview)}</p></section>
@@ -51,41 +51,111 @@ document.addEventListener("DOMContentLoaded",()=>{
   h+=`<section><h2>Engineering decisions</h2><div class="decision-grid">${p.decisions.map(d=>`<article class="card"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join("")}</div></section>`;
   if(p.gallery)h+=`<section><h2>Screenshots</h2>
     <div class="gallery-wrap" id="gallery-wrap">
-      <button class="g-btn g-prev" type="button" aria-label="Previous screenshots">${icon("back")}</button>
-      <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="${esc(p.name)} screenshots">${p.gallery.map(g=>`<figure><img src="${asset(g.src)}" alt="${esc(p.name)}: ${esc(g.caption)}" loading="lazy" draggable="false"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
-      <button class="g-btn g-next" type="button" aria-label="Next screenshots">${icon("arrow")}</button>
-      <div class="g-progress" aria-hidden="true"><span></span></div>
+      <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="${esc(p.name)} screenshots">${p.gallery.map(g=>`<figure><img src="${asset(g.src)}" alt="${esc(p.name)}: ${esc(g.caption)}" loading="lazy" draggable="false" data-zoom data-caption="${esc(g.caption)}" tabindex="0" role="button" aria-label="Open image: ${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
+      <div class="g-controls">
+        <button class="g-btn g-prev" type="button" aria-label="Previous screenshot">${icon("back")}</button>
+        <div class="g-progress" aria-hidden="true"><span></span></div>
+        <button class="g-btn g-next" type="button" aria-label="Next screenshot">${icon("arrow")}</button>
+      </div>
     </div></section>`;
   h+=`<section><div class="card next-card"><div><div class="eyebrow">Next project</div><h3>${esc(next.name)}</h3></div><a class="btn btn-ghost" href="${asset("projects/"+next.slug+"/index.html")}">View ${icon("arrow")}</a></div></section></div>`;
   app.innerHTML=h;
   initGallery();
+  initLightbox();
 });
 
-/* Smooth gallery: arrow buttons, mouse drag, edge fade, progress bar */
+let dragged=false;   // true right after a mouse drag, so a drag does not count as a click
+
+/* Gallery: the current screenshot is centred; arrows, mouse drag, progress bar */
 function initGallery(){
   const wrap=document.getElementById("gallery-wrap"); if(!wrap)return;
   const g=document.getElementById("gallery"),bar=wrap.querySelector(".g-progress span");
+  const figs=[...g.querySelectorAll("figure")];
   const prev=wrap.querySelector(".g-prev"),next=wrap.querySelector(".g-next");
-  const update=()=>{
-    const max=g.scrollWidth-g.clientWidth;
-    wrap.classList.toggle("no-scroll",max<=2);
-    wrap.classList.toggle("at-start",g.scrollLeft<=2);
-    wrap.classList.toggle("at-end",g.scrollLeft>=max-2);
-    prev.disabled=g.scrollLeft<=2; next.disabled=g.scrollLeft>=max-2;
-    bar.style.width=(g.clientWidth/g.scrollWidth*100)+"%";
-    bar.style.transform=`translateX(${g.scrollLeft/g.clientWidth*100}%)`;
+  const active=()=>{ // figure whose centre is closest to the gallery centre
+    const mid=g.scrollLeft+g.clientWidth/2; let best=0,bd=1e9;
+    figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});
+    return best;
   };
-  const step=()=>Math.max(220,Math.round(g.clientWidth*0.8));
-  prev.addEventListener("click",()=>g.scrollBy({left:-step(),behavior:"smooth"}));
-  next.addEventListener("click",()=>g.scrollBy({left:step(),behavior:"smooth"}));
+  const goTo=i=>{
+    i=Math.max(0,Math.min(figs.length-1,i)); const f=figs[i];
+    g.scrollTo({left:f.offsetLeft+f.offsetWidth/2-g.clientWidth/2,behavior:"smooth"});
+  };
+  const update=()=>{
+    const max=g.scrollWidth-g.clientWidth,a=active();
+    wrap.classList.toggle("no-scroll",figs.length<2||max<=2);
+    figs.forEach((f,i)=>f.classList.toggle("is-active",i===a));
+    prev.disabled=a<=0; next.disabled=a>=figs.length-1;
+    bar.style.width=(100/figs.length)+"%";
+    bar.style.transform=`translateX(${a*100}%)`;
+  };
+  prev.addEventListener("click",()=>goTo(active()-1));
+  next.addEventListener("click",()=>goTo(active()+1));
+  g.addEventListener("keydown",e=>{
+    if(e.target!==g)return;
+    if(e.key==="ArrowRight"){e.preventDefault();goTo(active()+1)}
+    if(e.key==="ArrowLeft"){e.preventDefault();goTo(active()-1)}
+  });
   g.addEventListener("scroll",()=>requestAnimationFrame(update),{passive:true});
-  window.addEventListener("resize",update);
+  window.addEventListener("resize",()=>{goTo(active());update()});
   g.querySelectorAll("img").forEach(i=>i.addEventListener("load",update));
   // mouse drag (touch already scrolls natively)
-  let down=false,startX=0,startLeft=0;
-  g.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;down=true;startX=e.clientX;startLeft=g.scrollLeft;g.classList.add("dragging");g.setPointerCapture(e.pointerId);});
-  g.addEventListener("pointermove",e=>{if(down)g.scrollLeft=startLeft-(e.clientX-startX);});
-  const end=()=>{if(!down)return;down=false;g.classList.remove("dragging");};
+  let down=false,startX=0,startLeft=0,moved=0;
+  g.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;down=true;moved=0;startX=e.clientX;startLeft=g.scrollLeft;});
+  g.addEventListener("pointermove",e=>{
+    if(!down)return; const dx=e.clientX-startX; moved=Math.max(moved,Math.abs(dx));
+    if(moved>6){if(!g.classList.contains("dragging")){g.classList.add("dragging");g.setPointerCapture(e.pointerId)}g.scrollLeft=startLeft-dx}
+  });
+  const end=()=>{
+    if(!down)return; down=false;
+    if(moved>6){dragged=true;setTimeout(()=>dragged=false,0)}
+    g.classList.remove("dragging");   // snap settles on the nearest screenshot
+  };
   g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);
   update();
+}
+
+/* Image viewer: click any image on this page to open it large (arrows, Esc, swipe) */
+function initLightbox(){
+  const imgs=[...document.querySelectorAll("img[data-zoom]")]; if(!imgs.length)return;
+  const lb=document.createElement("div");
+  lb.className="lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true"); lb.setAttribute("aria-label","Image viewer");
+  lb.innerHTML=`<button class="lb-btn lb-close" type="button" aria-label="Close image">${icon("close")}</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">${icon("back")}</button>
+    <figure class="lb-fig"><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Next image">${icon("arrow")}</button>`;
+  document.body.appendChild(lb);
+  const big=lb.querySelector("img"),cap=lb.querySelector(".lb-cap"),cnt=lb.querySelector(".lb-count");
+  const bPrev=lb.querySelector(".lb-prev"),bNext=lb.querySelector(".lb-next"),bClose=lb.querySelector(".lb-close");
+  let idx=0,opener=null;
+  const show=i=>{
+    idx=(i+imgs.length)%imgs.length; const im=imgs[idx];
+    big.src=im.currentSrc||im.src; big.alt=im.alt; cap.textContent=im.dataset.caption||"";
+    cnt.textContent=imgs.length>1?`${idx+1} / ${imgs.length}`:"";
+    bPrev.hidden=bNext.hidden=imgs.length<2;
+    big.classList.remove("in"); void big.offsetWidth; big.classList.add("in");
+  };
+  const open=i=>{opener=document.activeElement;show(i);lb.classList.add("open");document.body.classList.add("lb-lock");bClose.focus();};
+  const close=()=>{lb.classList.remove("open");document.body.classList.remove("lb-lock");if(opener&&opener.focus)opener.focus();};
+  imgs.forEach((im,i)=>{
+    im.addEventListener("click",e=>{if(dragged){e.preventDefault();return}open(i)});
+    im.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i)}});
+  });
+  bClose.addEventListener("click",close);
+  bPrev.addEventListener("click",()=>show(idx-1)); bNext.addEventListener("click",()=>show(idx+1));
+  lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("lb-fig"))close()});
+  document.addEventListener("keydown",e=>{
+    if(!lb.classList.contains("open"))return;
+    if(e.key==="Escape")close();
+    else if(e.key==="ArrowRight")show(idx+1);
+    else if(e.key==="ArrowLeft")show(idx-1);
+    else if(e.key==="Tab"){ // keep focus inside the viewer
+      const f=[...lb.querySelectorAll("button:not([hidden])")],first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
+  });
+  let tx=0; // swipe left/right on touch screens
+  lb.addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50&&imgs.length>1)show(idx+(dx<0?1:-1))},{passive:true});
 }

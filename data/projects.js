@@ -18,11 +18,14 @@
  *   - cover (card thumbnail + case-study header): 1200 x 675 px, 16:9
  *       The card crops to 16:9, so keep important content away from the edges.
  *       It is shown about 640 px wide on the case-study page.
- *   - gallery screenshots: 600 x 1218 px, portrait phone screenshot
- *       (about 9:19). Use the same size for all images in one gallery.
- *   - PlantDoctor big card: uses the first 3 gallery images, not the cover.
- *   - Profile photo (assets/images/profile/shehab.webp): about 534 x 467 px,
- *       transparent or dark background.
+ *   - gallery screenshots: 720 px wide, portrait phone screenshots (crop off the
+ *       status bar and navigation bar first), about 9:19. Use the same size for all
+ *       images in one gallery. Keep them at 720 px wide: they open large when clicked.
+ *   - the cover also opens large when clicked on the project page.
+ *   - PlantDoctor big card (home page): uses the cover. If a featured project has
+ *       no cover, it falls back to the first 3 gallery images.
+ *   - Profile photo (assets/images/profile/shehab.webp): 1000 x 1119 px, portrait,
+ *       with its dark background already included (not transparent).
  *   - Social preview (assets/images/social-preview.png): 1200 x 630 px.
  *
  *  UPDATE A PROJECT   Edit the text, save, refresh the browser.
@@ -47,7 +50,7 @@ window.PROJECTS = [
     // slug: URL name, lowercase, no spaces. Must match the folder name projects/<slug>/
     slug: "plantdoctor",
     // featured: true = shown as the big card at the top. Only one project should use it.
-    // The big card shows the first 3 images of "gallery" (not "cover").
+    // The big card shows the "cover" (falls back to the first 3 gallery images if there is none).
     featured: true,
     name: "PlantDoctor",
     // tagline: one line under the title on the case-study page.
@@ -135,7 +138,7 @@ window.PROJECTS = [
       ]
     },
     // gallery: screenshots shown as a scrolling row. src = image path, caption = label under it.
-    // Size: 600 x 1218 px portrait phone screenshots, .webp, same size for all images.
+    // Size: 720 px wide portrait phone screenshots, .webp, same size for all images. Click opens them large.
     gallery: [
       { src: "assets/images/projects/plantdoctor/login.webp", caption: "Sign in" },
       { src: "assets/images/projects/plantdoctor/diagnosis.webp", caption: "Diagnosis chat" },
