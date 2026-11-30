@@ -1,25 +1,29 @@
-# Personal Portfolio
+# Shehab Saber, Flutter Developer portfolio
 
-Welcome to my personal portfolio! Here, I showcase my GitHub projects, highlighting the skills I’ve developed so far.
+Static site (HTML, CSS, vanilla JS). No build step, no Firebase, no backend. Deployed to GitHub Pages by `.github/workflows/static.yml`.
 
-## 🔗 Live Demo
-Check out the live version of my portfolio here:  
-[https://shehabs-dev.github.io/portfolio/](https://shehabs-dev.github.io/portfolio/)
+Live: https://shehabs-dev.github.io/portfolio/
 
-## 💻 Built With
-- HTML
-- CSS
-- JavaScript
+## Where content lives
+| Edit this | To change |
+| --- | --- |
+| `data/profile.js` | name, contact, summary, engineering approach, education |
+| `data/skills.js` | skill groups |
+| `data/projects.js` | projects and case studies |
+| `assets/files/Shehab_Saber_CV.pdf` | the CV (source of truth for all content) |
 
-## ✨ Features
-- Responsive layout for all devices
-- Clean, modern design
-- Showcases my personal projects and skills
+## Add a project
+1. Add an object to `data/projects.js` (set `github` / `demo` only when the URL is real).
+2. Copy `projects/notes/` to `projects/<slug>/` and change `PROJECT_SLUG`, `<title>`, and description.
+3. Put images in `assets/images/projects/` (use .webp, max ~1200px wide).
 
-## 📌 About
-This repository contains the source code for my portfolio website. Feel free to explore and see how the site is structured! 
+## Preview locally
+`python3 -m http.server` then open http://localhost:8000
 
----
-
-Connect with me on [LinkedIn](https://linkedin.com/in/shehab-saber-a78746355) or via email at shehab.saber.dev@gmail.com.
-
+## Image sizes (.webp, each under about 150 KB)
+| Image | Size |
+| --- | --- |
+| Project cover (card thumbnail + case-study header) | 1200 x 675 px (16:9) |
+| Gallery screenshots | 600 x 1218 px, portrait |
+| Profile photo | about 534 x 467 px |
+| Social preview | 1200 x 630 px |

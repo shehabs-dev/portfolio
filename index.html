@@ -1,286 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shehab Saber • Flutter Developer</title>
-  <meta name="description"
-    content="Shehab Saber. Flutter Developer. Mobile apps that just work, and don't fall apart when you add to them later." />
-
-  <!-- Open Graph / social preview (LinkedIn, WhatsApp, etc.) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://shehabs-dev.github.io/portfolio/" />
-  <meta property="og:title" content="Shehab Saber. Flutter Developer" />
-  <meta property="og:description"
-    content="Mobile apps that just work, and don't fall apart when you add to them later." />
-  <meta property="og:image" content="https://shehabs-dev.github.io/portfolio/assets/images/social-preview.png" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shehab Saber. Flutter Developer" />
-  <meta name="twitter:description"
-    content="Mobile apps that just work, and don't fall apart when you add to them later." />
-  <meta name="twitter:image" content="https://shehabs-dev.github.io/portfolio/assets/images/social-preview.png" />
-
-  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
-    integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shehab Saber · Flutter Developer</title>
+<meta name="description" content="Shehab Saber is a Flutter developer in Assiut, Egypt. Clean Architecture, Cubit/BLoC, Firebase, offline-first apps, and on-device TensorFlow Lite. See projects and download the CV.">
+<link rel="canonical" href="https://shehabs-dev.github.io/portfolio/">
+<meta name="theme-color" content="#0a0f1e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shehabs-dev.github.io/portfolio/">
+<meta property="og:title" content="Shehab Saber · Flutter Developer">
+<meta property="og:description" content="Building scalable mobile applications with Flutter and thoughtful engineering.">
+<meta property="og:image" content="https://shehabs-dev.github.io/portfolio/assets/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Shehab Saber Abdallah","jobTitle":"Flutter Developer","email":"mailto:shehab.saber.dev@gmail.com","url":"https://shehabs-dev.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Assiut","addressCountry":"EG"},"sameAs":["https://github.com/shehabs-dev","https://linkedin.com/in/shehab-saber-a78746355"]}
+</script>
 </head>
-
 <body>
-  <!-- ========================================
-         HOME SECTION - Hero & Navigation
-         ======================================== -->
-  <section class="home" id="home">
-    <!-- Navigation Bar -->
-    <nav id="navbar">
-      <h2>Deve<span>loper</span></h2>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="#home" aria-label="Shehab Saber, home"><span class="logo-mark">S</span>Shehab Saber</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false"></button>
+    <nav aria-label="Primary"><div class="nav-links" id="nav-links">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a class="btn btn-primary btn-sm" data-link="cv" data-icon="download" download>Download CV</a>
+    </div></nav>
+  </div>
+</header>
 
-      <!-- Navigation Links -->
-      <ul id="action">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#services">Focus</a></li>
-        <li><a href="#skills">Skills</a></li>
-      </ul>
-
-      <!-- Mobile Menu Button -->
-      <button id="menu" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </nav>
-    <!-- End Navigation Bar -->
-
-    <!-- Hero Content -->
-    <div class="content">
-      <!-- Hero Text -->
-      <div class="container-texts">
-        <h4>Hi, I'm</h4>
-        <h1>Shehab <span>Saber</span></h1>
-        <h3>
-          <span id="hero-title">Flutter Developer.</span>
-          <span id="hero-description">I build mobile apps that just work, and don't fall apart
-            when you add to them later.</span>
-        </h3>
-
-        <!-- CV Download Button -->
-        <a href="assets/files/Shehab_Saber_CV.pdf" class="btn" download="Shehab_Saber_CV.pdf">Download
-          CV</a>
-
-        <!-- Social Media Links -->
-        <div class="social">
-          <a href="https://github.com/shehabs-dev" target="_blank" aria-label="GitHub">
-            <img src="assets/images/icons/github.png" alt="GitHub" class="img_1" />
-          </a>
-          <a href="https://linkedin.com/in/shehab-saber-a78746355" target="_blank" aria-label="LinkedIn">
-            <img src="assets/images/icons/linked.png" alt="LinkedIn" class="img_1" />
-          </a>
-        </div>
+<main id="main">
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="status"><span class="dot"></span>Based in Egypt · Open to opportunities</span>
+      <h1>Shehab Saber</h1>
+      <p class="role">Flutter Developer</p>
+      <p class="headline">Building scalable mobile applications with Flutter and thoughtful engineering.</p>
+      <p class="intro">I build cross-platform mobile applications with clean architecture, reliable state management, and practical backend integrations.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">Explore My Projects <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-ghost" data-link="cv" data-icon="download" download>Download My CV</a>
       </div>
-      <!-- End Hero Text -->
-
-      <!-- Hero Image -->
-      <div class="container-img">
-        <img id="hero-image" src="assets/images/illustrations/pfp_hero.png" alt="Developer illustration" />
+      <div class="social-row">
+        <a class="chip-link" data-link="github" data-icon="github">GitHub</a>
+        <a class="chip-link" data-link="linkedin" data-icon="linkedin">LinkedIn</a>
+        <a class="chip-link" data-link="email" data-icon="mail">Get in touch</a>
       </div>
-      <!-- End Hero Image -->
+      <div class="stack-row" id="hero-stack" aria-label="Main technologies"></div>
     </div>
-    <!-- End Hero Content -->
-  </section>
-  <!-- ========================================
-         END HOME SECTION
-         ======================================== -->
-
-  <!-- ========================================
-         ABOUT SECTION - About Me Information
-         ======================================== -->
-  <section class="about" id="about">
-    <div class="content">
-      <!-- About Image -->
-      <div class="container-img">
-        <img src="assets/images/illustrations/about-programming.png" alt="Programming illustration" />
-      </div>
-      <!-- End About Image -->
-
-      <!-- About Text -->
-      <div class="container-texts">
-        <h1>About <span>Me</span></h1>
-
-        <p>
-          I build Flutter apps that are designed to last, not just to launch.
-          <br /><br />
-
-          From architecture and state management to polished UI and the smallest
-          interaction details, I focus on building products that are fast,
-          scalable, and easy to maintain. Every screen, component, and
-          architectural decision is made with long term growth in mind, so adding
-          new features or fixing bugs does not mean rewriting half the application.
-          <br /><br />
-
-          Clean Architecture is more than a pattern I follow. It is how I keep
-          projects organized, reusable, and easy to extend as requirements evolve.
-          I enjoy turning complex ideas into intuitive user experiences while
-          writing code that is clear, testable, and built for the next developer
-          who works on the project.
-          <br /><br />
-
-          Whether I am building an MVP, improving an existing application, or
-          helping untangle a codebase that has become difficult to maintain, my
-          goal is always the same. Deliver reliable software that keeps moving
-          forward instead of slowing down as it grows.
-          <br /><br />
-
-          Outside of development, you will usually find me with a cup of coffee,
-          learning something new, or refining the small details that turn a good
-          app into a great one.
-        </p>
-      </div>
-      <!-- End About Text -->
-    </div>
-  </section>
-  <!-- ========================================
-         END ABOUT SECTION
-         ======================================== -->
-
-  <!-- ========================================
-         PROJECTS SECTION - Portfolio Projects
-         Rendered dynamically by js/projects.js.
-         To add or edit projects, use /admin (see admin/README.md)
-         instead of editing this HTML.
-         ======================================== -->
-  <section class="projects" id="projects">
-    <h1 class="name text-center">Recent <span>Projects</span></h1>
-
-    <div class="projects-grid" id="projects-grid">
-      <p class="projects-empty">Loading projects…</p>
-    </div>
-  </section>
-  <!-- ========================================
-         END PROJECTS SECTION
-         ======================================== -->
-
- <!-- ========================================
-     WHAT I FOCUS ON SECTION
-     ======================================== -->
-<section class="services" id="services">
-  <h1 class="name text-center">What I <span>Focus On</span></h1>
-
-  <div class="box">
-    <!-- Card 1 -->
-    <div class="card">
-      <em class="fas fa-seedling"></em>
-      <h5>Built for Growth</h5>
-      <div class="par">
-        I build applications that stay organized as they evolve, making
-        new features, bug fixes, and future improvements straightforward
-        instead of frustrating.
+    <div class="hero-visual">
+      <div class="portrait-card">
+        <img src="assets/images/profile/shehab.webp" alt="Portrait of Shehab Saber" width="1000" height="1119">
+        <div class="portrait-meta"><div><strong>Shehab Saber Abdallah</strong>Flutter Developer</div><span data-icon="pin">Assiut, Egypt</span></div>
       </div>
     </div>
-    <!-- End Card 1 -->
+  </div>
+  <div class="container"><div class="facts" id="facts"></div></div>
+</section>
 
-    <!-- Card 2 -->
-    <div class="card">
-      <em class="fas fa-wand-magic-sparkles"></em>
-      <h5>Thoughtful User Experience</h5>
-      <div class="par">
-        Every screen is designed with usability and attention to detail,
-        from responsive layouts to smooth interactions that make every
-        experience feel polished and intuitive.
-      </div>
+<section class="section-alt" id="about">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">About</div><h2>Practical Flutter engineering, end to end</h2></div>
+    <div class="about-grid">
+      <div id="about-text"></div>
+      <ul class="checklist" id="about-points"></ul>
     </div>
-    <!-- End Card 2 -->
-
-    <!-- Card 3 -->
-    <div class="card">
-      <em class="fas fa-rocket"></em>
-      <h5>Reliable by Design</h5>
-      <div class="par">
-        Great apps need more than a beautiful interface. I focus on
-        performance, reliable data handling, offline capabilities, and
-        seamless experiences across devices.
-      </div>
-    </div>
-    <!-- End Card 3 -->
   </div>
 </section>
-<!-- ========================================
-     END WHAT I FOCUS ON SECTION
-     ======================================== -->
-  <section class="skills" id="skills">
-    <div class="content">
-      <!-- Skills Content -->
-      <div class="container-texts">
-        <h1><span>My</span> Skills</h1>
 
-        <!-- Main Skills Group -->
-        <p class="skills-group-label">Main Skills</p>
-        <div class="content-skills" id="skills-main-grid">
-          <p class="skills-loading">Loading…</p>
-        </div>
+<section id="skills">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">Technical skills</div><h2>The tools I build with</h2><p>Grouped the same way as my CV.</p></div>
+    <div class="skills-grid" id="skills-grid"></div>
+  </div>
+</section>
 
-        <!-- Additional Skills Group -->
-        <p class="skills-group-label skills-group-label--secondary">Additional Skills</p>
-        <div class="content-skills content-skills--additional" id="skills-additional-grid">
-          <p class="skills-loading">Loading…</p>
-        </div>
-      </div>
-      <!-- End Skills Content -->
+<section class="section-alt" id="projects">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">Projects</div><h2>Featured work</h2><p>Each project has a case study covering my role, architecture, and engineering decisions.</p></div>
+    <div class="projects" id="projects-list"></div>
+    <noscript><p>Enable JavaScript to see project details, or download the CV above.</p></noscript>
+  </div>
+</section>
 
-      <!-- Skills Image -->
-      <div class="container-img">
-        <img src="assets/images/illustrations/skills-notebook.png" alt="Notebook illustration" />
-      </div>
-      <!-- End Skills Image -->
+<section id="engineering">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">Engineering approach</div><h2>How I write maintainable apps</h2><p>Real examples from my projects.</p></div>
+    <div class="eng-grid" id="eng-grid"></div>
+  </div>
+</section>
+
+<section class="section-alt" id="education">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">Education and training</div><h2>Background</h2></div>
+    <div class="edu-grid" id="edu-grid"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's Build Something Great Together.</h2>
+    <p>I'm open to Flutter development opportunities and interested in collaborating with teams building meaningful software products.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" data-link="email" data-icon="mail">Email me</a>
+      <a class="btn btn-ghost" data-link="cv" data-icon="download" download>Download CV</a>
     </div>
-  </section>
-  <!-- ========================================
-         END SKILLS SECTION
-         ======================================== -->
+    <ul class="contact-list">
+      <li data-icon="mail"><a data-link="email" data-text="email"></a></li>
+      <li data-icon="phone"><a data-link="phone" data-text="phone"></a></li>
+      <li data-icon="linkedin"><a data-link="linkedin">LinkedIn</a></li>
+      <li data-icon="github"><a data-link="github">GitHub</a></li>
+      <li data-icon="pin"><span data-text="location"></span></li>
+    </ul>
+  </div>
+</section>
+</main>
 
-  <!-- ========================================
-         FOOTER - Contact Information
-         ======================================== -->
-  <footer>
-    <div class="container-footer">
-      <h2>Shehab <span>Saber</span></h2>
-      <p class="footer-tagline">Open to Flutter Developer roles.</p>
+<footer><div class="container"><span>© <span id="year"></span> Shehab Saber Abdallah</span><span>Flutter Developer · Assiut, Egypt</span></div></footer>
 
-      <div class="footer-contact">
-        <p><i class="fas fa-envelope"></i> shehab.saber.dev@gmail.com</p>
-        <p><i class="fas fa-phone"></i> +20 111 650 1265</p>
-      </div>
-  </footer>
-  <!-- ========================================
-         END FOOTER
-         ======================================== -->
-
-  <!-- Firebase SDKs (compat build). If js/firebase-config.js still has
-         placeholder values, js/projects.js and js/site-settings.js
-         automatically fall back to the hardcoded content already in
-         this file — the site works fine either way. -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-  <script src="js/firebase-config.js"></script>
-  <script src="js/projects.js"></script>
-  <script src="js/skills.js"></script>
-  <script src="js/site-settings.js"></script>
-  <script src="js/main.js"></script>
+<script src="data/profile.js"></script>
+<script src="data/skills.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
 </body>
-
 </html>
