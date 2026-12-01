@@ -58,7 +58,7 @@ window.PROJECTS = [
     // short: 1-2 sentences shown on the home-page card.
     short: "Offline-first Flutter app that diagnoses plant diseases on-device and syncs reports when connectivity returns.",
     // period: dates as written in your CV.
-    period: "Sep 2025 – Jul 2026",
+    period: "Oct 2025 – Jul 2026",
     role: "Flutter Developer",
     // team: who you worked with. Use null to hide it.
     team: "Team of four developers (graduation project)",
@@ -222,13 +222,13 @@ window.PROJECTS = [
     ]
   },
   {
-    // MyMap: older project (Jan 2026). Facts taken from the repo code and README.
+    // MyMap: my first project, built in 2025 and the first one I published on GitHub. Facts taken from the repo code and README.
     slug: "mymap",
     featured: false,
     name: "MyMap",
     tagline: "Map viewer with live location and place search",
     short: "Flutter map app with live location tracking, place autocomplete search, and tap-to-add markers on OpenStreetMap.",
-    period: "Jan 2026",
+    period: "2025",
     role: "Flutter Developer",
     team: null,
     stack: ["Flutter", "flutter_map", "OpenStreetMap", "Geolocator", "Geoapify API"],
@@ -236,7 +236,7 @@ window.PROJECTS = [
     githubLabel: "View code on GitHub",
     demo: null,
     cover: "assets/images/projects/covers/mymap.webp",
-    overview: "MyMap is a lightweight Flutter map viewer. It shows the user's live position on OpenStreetMap, lets them search for places, and lets them drop their own markers on the map.",
+    overview: "MyMap is a lightweight Flutter map viewer. It shows the user's live position on OpenStreetMap, lets them search for places, and lets them drop their own markers on the map. It was the first project I published on GitHub.",
     problem: "A map app depends on device permissions and a live location signal, and both can fail. The app has to ask for permission clearly, recover when location is denied or unavailable, and stay usable while the user pans the map.",
     solution: "A permission check runs at launch with a loading animation. Once a position is found, the map opens with a live location marker, a floating search bar backed by the Geoapify autocomplete API, and controls to recenter and add markers.",
     features: [

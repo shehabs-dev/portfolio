@@ -62,9 +62,9 @@ window.PROFILE = {
   education: {
     degree: "Bachelor of Commerce, Public Policy Information Systems (PPIS)",
     school: "Faculty of Commerce, Assiut University",
-    date: "Graduated July 2026",
+    date: "Graduated June 2026",
     detail: "Grade: Very Good (B+) · GPA 3.13 / 4.0"
   },
   training: { name: "Flutter Training Program", org: "HumaVolve", date: "October 2026" },
-  languages: [{ name: "Arabic", level: "Native" }, { name: "English", level: "B1" }]
+  languages: [{ name: "Arabic", level: "Native" }, { name: "English", level: "B2" }]
 };

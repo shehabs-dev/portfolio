@@ -9,6 +9,7 @@
     database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
     wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
     cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     code:'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
     github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.4-.4-2.7-1.3-3.8.3-1.2.3-2.5-.2-3.7 0 0-1.2-.3-3.5 1.3a13.4 13.4 0 0 0-7 0C6.7 2.7 5.5 3 5.5 3a5.4 5.4 0 0 0-.5 3.8A5.4 5.4 0 0 0 4 10.5c0 3.5 3 5.5 6 5.5a4.8 4.8 0 0 0-1 3.5v4"/><path d="M9 18c-4.5 2-5-2-7-2"/>',
     linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
@@ -49,4 +50,24 @@
     }
     const y=document.getElementById("year"); if(y)y.textContent=new Date().getFullYear();
   });
+})();
+
+/* Page transitions: pages fade and slide in, and fade out before the next page loads. */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const root=document.documentElement;
+  root.classList.add("page-enter");
+  window.addEventListener("animationend",e=>{if(e.animationName==="pageIn")root.classList.remove("page-enter")},{once:true});
+  document.addEventListener("click",e=>{
+    const a=e.target.closest&&e.target.closest("a[href]");
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if((a.target&&a.target!=="_self")||a.hasAttribute("download"))return;
+    let u; try{u=new URL(a.href,location.href)}catch(_){return}
+    if(u.protocol!==location.protocol||u.host!==location.host)return;      // external, mailto:, tel:
+    if(u.pathname===location.pathname&&u.search===location.search)return;  // same page / #hash link
+    e.preventDefault();
+    root.classList.add("page-leave");
+    setTimeout(()=>{location.href=a.href},230);
+  });
+  window.addEventListener("pageshow",e=>{if(e.persisted){root.classList.remove("page-leave");root.classList.add("page-enter")}});  // back button restore
 })();
