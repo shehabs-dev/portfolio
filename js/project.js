@@ -149,16 +149,17 @@ function initLightbox(){
     cnt.textContent=imgs.length>1?`${idx+1} / ${imgs.length}`:"";
     bPrev.hidden=bNext.hidden=imgs.length<2;
     big.classList.remove("in"); void big.offsetWidth; big.classList.add("in");
+    resetZoom();
   };
   const open=i=>{opener=document.activeElement;fit();show(i);lb.classList.add("open");document.body.classList.add("lb-lock");bClose.focus();};
-  const close=()=>{lb.classList.remove("open");document.body.classList.remove("lb-lock");if(opener&&opener.focus)opener.focus();};
+  const close=()=>{resetZoom();lb.classList.remove("open");document.body.classList.remove("lb-lock");if(opener&&opener.focus)opener.focus();};
   imgs.forEach((im,i)=>{
     im.addEventListener("click",e=>{if(dragged){e.preventDefault();return}open(i)});
     im.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i)}});
   });
   bClose.addEventListener("click",close);
   bPrev.addEventListener("click",()=>show(idx-1)); bNext.addEventListener("click",()=>show(idx+1));
-  lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("lb-fig"))close()});
+  lb.addEventListener("click",e=>{if(suppress)return;if(e.target===lb||e.target.classList.contains("lb-fig"))close()});
   document.addEventListener("keydown",e=>{
     if(!lb.classList.contains("open"))return;
     if(e.key==="Escape")close();
@@ -170,7 +171,71 @@ function initLightbox(){
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
     }
   });
-  let tx=0; // swipe left/right on touch screens
-  lb.addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX},{passive:true});
-  lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50&&imgs.length>1)show(idx+(dx<0?1:-1))},{passive:true});
+  /* ---- Zoom inside the viewer: pinch, drag, double-tap / double-click, mouse wheel ----
+     The browser's own page zoom is switched off for the viewer (touch-action:none in the CSS
+     plus the touchmove / gesture handlers below), so zooming never moves the page or the buttons. */
+  const MAX=5; let sc=1,px=0,py=0,g=null,suppress=false,lastTap={t:0,x:0,y:0},multi=false,tx=0;
+  const ptrs=new Map();
+  const apply=()=>{big.style.transform=(sc===1&&!px&&!py)?"":`translate(${px}px,${py}px) scale(${sc})`;lb.classList.toggle("zoomed",sc>1)};
+  function resetZoom(){sc=1;px=py=0;g=null;ptrs.clear();big.style.transition="";apply()}
+  const centre=()=>{const r=big.getBoundingClientRect();return{x:r.left+r.width/2-px,y:r.top+r.height/2-py}}; // image centre without the current pan
+  const limit=()=>{ // keep the zoomed image from being dragged away from the screen
+    const mx=Math.max(0,(big.offsetWidth*sc-big.offsetWidth)/2),my=Math.max(0,(big.offsetHeight*sc-big.offsetHeight)/2);
+    px=Math.min(mx,Math.max(-mx,px));py=Math.min(my,Math.max(-my,py));
+  };
+  // zoom to newScale so the picture point under (cx,cy) stays under that screen point
+  const zoomAt=(cx,cy,newScale,animate)=>{
+    const c=centre(),s2=Math.min(MAX,Math.max(1,newScale)),qx=(cx-c.x-px)/sc,qy=(cy-c.y-py)/sc;
+    sc=s2;px=cx-c.x-s2*qx;py=cy-c.y-s2*qy;
+    if(sc<1.02){sc=1;px=py=0}else limit();
+    if(animate){big.style.transition="transform .2s ease";setTimeout(()=>{big.style.transition=""},230)}
+    apply();
+  };
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const startGesture=()=>{
+    const pts=[...ptrs.values()];
+    if(pts.length>=2){const a=pts[0],b=pts[1],m=mid(a,b),c=centre();g={type:"pinch",d0:dist(a,b)||1,s0:sc,qx:(m.x-c.x-px)/sc,qy:(m.y-c.y-py)/sc,moved:true}}
+    else if(pts.length===1&&sc>1){g={type:"pan",x0:pts[0].x,y0:pts[0].y,px0:px,py0:py,moved:false}}
+    else g={type:"tap",x0:pts[0]?.x||0,y0:pts[0]?.y||0,moved:false};
+  };
+  lb.addEventListener("pointerdown",e=>{
+    if(e.target.closest(".lb-btn"))return;
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});startGesture();
+  });
+  lb.addEventListener("pointermove",e=>{
+    if(!ptrs.has(e.pointerId))return; ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(!g)return; const pts=[...ptrs.values()];
+    if(g.type==="pinch"&&pts.length>=2){
+      const m=mid(pts[0],pts[1]),c=centre(),s2=Math.min(MAX,Math.max(1,g.s0*dist(pts[0],pts[1])/g.d0));
+      sc=s2;px=m.x-c.x-s2*g.qx;py=m.y-c.y-s2*g.qy;limit();apply();
+    }else if(g.type==="pan"&&pts.length===1){
+      px=g.px0+(pts[0].x-g.x0);py=g.py0+(pts[0].y-g.y0);limit();apply();
+      if(Math.hypot(pts[0].x-g.x0,pts[0].y-g.y0)>6)g.moved=true;
+    }else if(g.type==="tap"&&pts[0]&&Math.hypot(pts[0].x-g.x0,pts[0].y-g.y0)>10)g.moved=true;
+  });
+  const endPointer=e=>{
+    if(!ptrs.has(e.pointerId))return;
+    const was=g,at={x:e.clientX,y:e.clientY}; ptrs.delete(e.pointerId);
+    if(was&&was.moved){suppress=true;setTimeout(()=>{suppress=false},60)}   // a drag must not count as a click on the dark background
+    if(sc<1.02){sc=1;px=py=0;apply()}
+    if(ptrs.size>0){startGesture();return}
+    g=null;
+    if(was&&(was.type==="tap"||was.type==="pan")&&!was.moved&&e.type==="pointerup"&&e.target===big){  // double-tap / double-click on the picture
+      const now=Date.now();
+      if(now-lastTap.t<320&&Math.hypot(at.x-lastTap.x,at.y-lastTap.y)<30){zoomAt(at.x,at.y,sc>1?1:2.5,true);lastTap={t:0,x:0,y:0}}
+      else lastTap={t:now,x:at.x,y:at.y};
+    }
+  };
+  lb.addEventListener("pointerup",endPointer); lb.addEventListener("pointercancel",endPointer);
+  lb.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,sc*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)))},{passive:false});
+  // belt and braces for browsers that ignore touch-action: never let the browser zoom or scroll the page under the viewer
+  lb.addEventListener("touchmove",e=>{if(e.touches.length>1||sc>1)e.preventDefault()},{passive:false});
+  ["gesturestart","gesturechange","gestureend"].forEach(n=>lb.addEventListener(n,e=>e.preventDefault()));
+  // swipe left/right to change picture (only when not zoomed and not part of a pinch)
+  lb.addEventListener("touchstart",e=>{if(e.touches.length>1)multi=true;else{multi=false;tx=e.changedTouches[0].clientX}},{passive:true});
+  lb.addEventListener("touchend",e=>{
+    if(e.touches.length)return; const was=multi; multi=false;
+    const dx=e.changedTouches[0].clientX-tx;
+    if(!was&&sc===1&&Math.abs(dx)>50&&imgs.length>1)show(idx+(dx<0?1:-1));
+  },{passive:true});
 }

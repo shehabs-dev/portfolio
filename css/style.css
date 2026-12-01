@@ -262,3 +262,11 @@ html.page-leave main,html.page-leave footer{opacity:0;transform:translateY(-8px)
 
 /* a lone last skill card fills the row on desktop instead of sitting in the first column */
 @media (min-width:961px){.skills-grid .skill-card:last-child:nth-child(3n+1){grid-column:1/-1}}
+
+/* image viewer zoom: the viewer handles pinch / drag itself, so the browser must not zoom the page */
+.lb{touch-action:none;overflow:hidden;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.lb-fig img{touch-action:none;-webkit-user-drag:none;transform-origin:50% 50%;cursor:zoom-in}
+.lb.zoomed .lb-fig img{cursor:grab}
+.lb-btn{z-index:2}
+.lb-fig figcaption{transition:opacity .2s}
+.lb.zoomed .lb-fig figcaption{opacity:0;pointer-events:none}
