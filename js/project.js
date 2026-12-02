@@ -143,13 +143,32 @@ function initLightbox(){
   const fit=()=>{const vv=window.visualViewport;lb.style.setProperty("--lb-h",Math.round(vv?vv.height:window.innerHeight)+"px")};
   window.addEventListener("resize",fit);
   if(window.visualViewport)window.visualViewport.addEventListener("resize",fit);
+  /* Pictures are loaded and decoded BEFORE they are shown, so changing picture never flashes the old one.
+     Everything is preloaded when the viewer opens (next / previous first), because the page's own images are lazy. */
+  const ready=new Map(),done=new Set(); let token=0;
+  const srcOf=i=>{const im=imgs[(i+imgs.length)%imgs.length];return im.currentSrc||im.src};
+  const prep=src=>{
+    if(!ready.has(src)){
+      const im=new Image(); im.decoding="async"; im.src=src;
+      ready.set(src,(im.decode?im.decode():new Promise(r=>{im.onload=im.onerror=r})).catch(()=>{}).then(()=>{done.add(src)}));
+    }
+    return ready.get(src);
+  };
+  const preloadAll=from=>{const n=imgs.length;for(let k=0;k<n;k++){const j=k===0?0:(k%2?(k+1)/2:-k/2);prep(srcOf(from+j))}};
   const show=i=>{
-    idx=(i+imgs.length)%imgs.length; const im=imgs[idx];
-    big.src=im.currentSrc||im.src; big.alt=im.alt; cap.textContent=im.dataset.caption||"";
-    cnt.textContent=imgs.length>1?`${idx+1} / ${imgs.length}`:"";
-    bPrev.hidden=bNext.hidden=imgs.length<2;
-    big.classList.remove("in"); void big.offsetWidth; big.classList.add("in");
-    resetZoom();
+    idx=(i+imgs.length)%imgs.length; const im=imgs[idx],src=srcOf(idx),t=++token;
+    if(im.complete&&im.naturalWidth)done.add(src);          // the page already has this one on screen
+    const swap=()=>{
+      lb.classList.remove("loading");
+      big.src=src; big.alt=im.alt; cap.textContent=im.dataset.caption||"";
+      cnt.textContent=imgs.length>1?`${idx+1} / ${imgs.length}`:"";
+      bPrev.hidden=bNext.hidden=imgs.length<2;
+      big.classList.remove("in"); void big.offsetWidth; big.classList.add("in");
+      resetZoom();
+    };
+    if(done.has(src))swap();
+    else{lb.classList.add("loading");prep(src).then(()=>{if(t===token)swap()})}   // old picture stays (dimmed) until the new one is ready
+    preloadAll(idx);
   };
   const open=i=>{opener=document.activeElement;fit();show(i);lb.classList.add("open");document.body.classList.add("lb-lock");bClose.focus();};
   const close=()=>{resetZoom();lb.classList.remove("open");document.body.classList.remove("lb-lock");if(opener&&opener.focus)opener.focus();};

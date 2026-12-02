@@ -270,3 +270,5 @@ html.page-leave main,html.page-leave footer{opacity:0;transform:translateY(-8px)
 .lb-btn{z-index:2}
 .lb-fig figcaption{transition:opacity .2s}
 .lb.zoomed .lb-fig figcaption{opacity:0;pointer-events:none}
+.lb.loading .lb-fig img{opacity:.45;transition:opacity .15s}
+.lb-fig img{transition:opacity .15s}
