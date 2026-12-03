@@ -26,7 +26,7 @@
  *       no cover, it falls back to the first 3 gallery images.
  *   - Profile photo (assets/images/profile/shehab.webp): 1000 x 1119 px, portrait,
  *       with its dark background already included (not transparent).
- *   - Social preview (assets/images/social-preview.png): 1200 x 630 px.
+ *   - Social preview (assets/images/social-preview-v6.jpg): 1200 x 630 px. Change the file name (v7, v8...) when you replace it, so WhatsApp / LinkedIn do not show an old cached copy.
  *
  *  UPDATE A PROJECT   Edit the text, save, refresh the browser.
  *  CHANGE A COVER     Replace the file in assets/images/projects/covers/

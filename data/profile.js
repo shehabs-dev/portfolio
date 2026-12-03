@@ -8,7 +8,7 @@ window.PROFILE = {
   github: "https://github.com/shehabs-dev",
   linkedin: "https://linkedin.com/in/shehab-saber-a78746355",
   cv: "assets/files/Shehab_Saber_CV.pdf",
-  heroStack: ["Flutter", "Dart", "Cubit / BLoC", "Clean Architecture", "Firebase", "TensorFlow Lite"],
+  heroStack: ["Flutter", "Dart", "Cubit / BLoC", "Clean Architecture", "MVVM", "REST APIs", "Firebase", "TensorFlow Lite"],
   facts: [
     { value: "2+", label: "years of Flutter" },
     { value: "4", label: "Flutter projects built" },

@@ -1,7 +1,7 @@
 /* Categories mirror the CV. No proficiency ratings on purpose. */
 window.SKILLS = [
   { title: "Mobile", icon: "smartphone", items: ["Flutter", "Dart", "Responsive Design", "GoRouter", "Deep Linking", "Pagination", "Offline-First Apps"] },
-  { title: "Architecture", icon: "layers", items: ["Clean Architecture", "Feature-Based Architecture", "Repository Pattern", "SOLID", "Dependency Injection (GetIt)"] },
+  { title: "Architecture", icon: "layers", items: ["Clean Architecture", "Feature-Based Architecture", "Repository Pattern", "MVVM", "SOLID", "Dependency Injection (GetIt)"] },
   { title: "State Management", icon: "git-branch", items: ["BLoC", "Cubit"] },
   { title: "Networking", icon: "globe", items: ["REST APIs", "Dio", "Token-Based Authentication", "Postman"] },
   { title: "Backend & Cloud", icon: "cloud", items: ["Firebase Authentication", "Cloud Firestore", "Firebase Cloud Messaging", "Cloudinary"] },
