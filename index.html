@@ -20,9 +20,6 @@
 <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Shehab Saber Abdallah","jobTitle":"Flutter Developer","email":"mailto:shehab.saber.dev@gmail.com","url":"https://shehabs-dev.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Assiut","addressCountry":"EG"},"sameAs":["https://github.com/shehabs-dev","https://linkedin.com/in/shehab-saber-a78746355"]}
@@ -36,7 +33,7 @@
     <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false"></button>
     <nav aria-label="Primary"><div class="nav-links" id="nav-links">
       <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      <a class="btn btn-primary btn-sm" data-link="cv" data-icon="download" download>Download CV</a>
+      <a class="btn btn-primary btn-sm" data-link="cv" data-icon="download" download href="assets/files/Shehab_Saber_CV.pdf">Download CV</a>
     </div></nav>
   </div>
 </header>
@@ -45,19 +42,18 @@
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div>
-      <span class="status"><span class="dot"></span>Based in Egypt · Open to opportunities</span>
+      <p class="status">Based in Egypt · Open to opportunities</p>
       <h1>Shehab Saber</h1>
       <p class="role">Flutter Developer</p>
       <p class="headline">Building scalable mobile applications with Flutter and thoughtful engineering.</p>
       <p class="intro">I build cross-platform mobile applications with clean architecture, reliable state management, and practical backend integrations.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#projects">Explore My Projects <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="btn btn-ghost" data-link="cv" data-icon="download" download>Download My CV</a>
       </div>
       <div class="social-row">
-        <a class="chip-link" data-link="github" data-icon="github">GitHub</a>
-        <a class="chip-link" data-link="linkedin" data-icon="linkedin">LinkedIn</a>
-        <a class="chip-link" data-link="email" data-icon="mail">Get in touch</a>
+        <a class="chip-link" data-link="github" data-icon="github" href="https://github.com/shehabs-dev">GitHub</a>
+        <a class="chip-link" data-link="linkedin" data-icon="linkedin" href="https://linkedin.com/in/shehab-saber-a78746355">LinkedIn</a>
+        <a class="chip-link" data-link="email" data-icon="mail" href="mailto:shehab.saber.dev@gmail.com">Get in touch</a>
       </div>
       <div class="stack-row" id="hero-stack" aria-label="Main technologies"></div>
     </div>
@@ -68,14 +64,13 @@
       </div>
     </div>
   </div>
-  <div class="container"><div class="facts" id="facts"></div></div>
 </section>
 
 <section class="section-alt" id="about">
   <div class="container">
-    <div class="section-head"><div class="eyebrow">About</div><h2>Practical Flutter engineering, end to end</h2></div>
+    <div class="section-head"><h2>Practical Flutter engineering, end to end</h2></div>
     <div class="about-grid">
-      <div id="about-text"></div>
+      <div id="about-text"><noscript><p>I'm a Flutter developer based in Assiut, Egypt. Full details are in the CV above.</p></noscript></div>
       <ul class="checklist" id="about-points"></ul>
     </div>
   </div>
@@ -83,14 +78,14 @@
 
 <section id="skills">
   <div class="container">
-    <div class="section-head"><div class="eyebrow">Technical skills</div><h2>The tools I build with</h2><p>Grouped the same way as my CV.</p></div>
-    <div class="skills-grid" id="skills-grid"></div>
+    <div class="section-head"><h2>The tools I build with</h2><p>What I use across the projects below.</p></div>
+    <div class="skills-grid" id="skills-grid"><noscript><p>Skills are listed in the CV.</p></noscript></div>
   </div>
 </section>
 
 <section class="section-alt" id="projects">
   <div class="container">
-    <div class="section-head"><div class="eyebrow">Projects</div><h2>Featured work</h2><p>Each project has a case study covering my role, architecture, and engineering decisions.</p></div>
+    <div class="section-head"><h2>Featured work</h2><p>Each project has a case study covering my role, architecture, and engineering decisions.</p></div>
     <div class="projects" id="projects-list"></div>
     <noscript><p>Enable JavaScript to see project details, or download the CV above.</p></noscript>
   </div>
@@ -98,33 +93,33 @@
 
 <section id="engineering">
   <div class="container">
-    <div class="section-head"><div class="eyebrow">Engineering approach</div><h2>How I write maintainable apps</h2><p>Real examples from my projects.</p></div>
+    <div class="section-head"><h2>How I write maintainable apps</h2><p>Real examples from my projects.</p></div>
     <div class="eng-grid" id="eng-grid"></div>
   </div>
 </section>
 
 <section class="section-alt" id="education">
   <div class="container">
-    <div class="section-head"><div class="eyebrow">Education and training</div><h2>Background</h2></div>
+    <div class="section-head"><h2>Background</h2></div>
     <div class="edu-grid" id="edu-grid"></div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="container">
-    <div class="eyebrow">Contact</div>
+    
     <h2>Let's Build Something Great Together.</h2>
     <p>I'm open to Flutter development opportunities and interested in collaborating with teams building meaningful software products.</p>
     <div class="contact-links">
-      <a class="btn btn-primary" data-link="email" data-icon="mail">Email me</a>
-      <a class="btn btn-ghost" data-link="cv" data-icon="download" download>Download CV</a>
+      <a class="btn btn-primary" data-link="email" data-icon="mail" href="mailto:shehab.saber.dev@gmail.com">Email me</a>
+      <a class="btn btn-ghost" data-link="cv" data-icon="download" download href="assets/files/Shehab_Saber_CV.pdf">Download CV</a>
     </div>
     <ul class="contact-list">
-      <li data-icon="mail"><a data-link="email" data-text="email"></a></li>
-      <li data-icon="phone"><a data-link="phone" data-text="phone"></a></li>
-      <li data-icon="linkedin"><a data-link="linkedin">LinkedIn</a></li>
-      <li data-icon="github"><a data-link="github">GitHub</a></li>
-      <li data-icon="pin"><span data-text="location"></span></li>
+      <li data-icon="mail"><a data-link="email" data-text="email" href="mailto:shehab.saber.dev@gmail.com"></a></li>
+      <li data-icon="phone"><a data-link="phone" data-text="phone" href="tel:+201116501265"></a></li>
+      <li data-icon="linkedin"><a data-link="linkedin" href="https://linkedin.com/in/shehab-saber-a78746355">LinkedIn</a></li>
+      <li data-icon="github"><a data-link="github" href="https://github.com/shehabs-dev">GitHub</a></li>
+      <li data-icon="pin"><span data-text="location">Assiut, Egypt</span></li>
     </ul>
   </div>
 </section>

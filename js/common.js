@@ -51,23 +51,3 @@
     const y=document.getElementById("year"); if(y)y.textContent=new Date().getFullYear();
   });
 })();
-
-/* Page transitions: pages fade and slide in, and fade out before the next page loads. */
-(function(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const root=document.documentElement;
-  root.classList.add("page-enter");
-  window.addEventListener("animationend",e=>{if(e.animationName==="pageIn")root.classList.remove("page-enter")},{once:true});
-  document.addEventListener("click",e=>{
-    const a=e.target.closest&&e.target.closest("a[href]");
-    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if((a.target&&a.target!=="_self")||a.hasAttribute("download"))return;
-    let u; try{u=new URL(a.href,location.href)}catch(_){return}
-    if(u.protocol!==location.protocol||u.host!==location.host)return;      // external, mailto:, tel:
-    if(u.pathname===location.pathname&&u.search===location.search)return;  // same page / #hash link
-    e.preventDefault();
-    root.classList.add("page-leave");
-    setTimeout(()=>{location.href=a.href},230);
-  });
-  window.addEventListener("pageshow",e=>{if(e.persisted){root.classList.remove("page-leave");root.classList.add("page-enter")}});  // back button restore
-})();

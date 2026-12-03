@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   h+=`<section><h2>Engineering decisions</h2><div class="decision-grid">${p.decisions.map(d=>`<article class="card"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join("")}</div></section>`;
   if(p.gallery)h+=`<section><h2>Screenshots</h2>
     <div class="gallery-wrap" id="gallery-wrap">
-      <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="${esc(p.name)} screenshots">${p.gallery.map(g=>`<figure><img src="${asset(g.src)}" alt="${esc(p.name)}: ${esc(g.caption)}" loading="lazy" draggable="false" data-zoom data-caption="${esc(g.caption)}" tabindex="0" role="button" aria-label="Open image: ${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
+      <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="${esc(p.name)} screenshots">${p.gallery.map(g=>`<figure><img src="${asset(g.src)}" alt="${esc(p.name)}: ${esc(g.caption)}" width="720" height="1369" loading="lazy" draggable="false" data-zoom data-caption="${esc(g.caption)}" tabindex="0" role="button" aria-label="Open image: ${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
       <div class="g-controls">
         <button class="g-btn g-prev" type="button" aria-label="Previous screenshot">${icon("back")}</button>
         <div class="g-progress" aria-hidden="true"><span></span></div>
@@ -60,19 +60,9 @@ document.addEventListener("DOMContentLoaded",()=>{
     </div></section>`;
   h+=`<section><div class="card next-card"><div><div class="eyebrow">Next project</div><h3>${esc(next.name)}</h3></div><a class="btn btn-ghost" href="${asset("projects/"+next.slug+"/index.html")}">View ${icon("arrow")}</a></div></section></div>`;
   app.innerHTML=h;
-  initReveal();
   initGallery();
   initLightbox();
 });
-
-/* Sections fade up as they scroll into view */
-function initReveal(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
-  const secs=[...document.querySelectorAll(".cs-body section")].filter(el=>el.getBoundingClientRect().top>innerHeight*0.9);
-  secs.forEach(el=>el.classList.add("reveal"));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0.05});
-  secs.forEach(el=>io.observe(el));
-}
 
 let dragged=false;   // true right after a mouse drag, so a drag does not count as a click
 

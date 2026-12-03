@@ -9,11 +9,6 @@ window.PROFILE = {
   linkedin: "https://linkedin.com/in/shehab-saber-a78746355",
   cv: "assets/files/Shehab_Saber_CV.pdf",
   heroStack: ["Flutter", "Dart", "Cubit / BLoC", "Clean Architecture", "MVVM", "REST APIs", "Firebase", "TensorFlow Lite"],
-  facts: [
-    { value: "2+", label: "years of Flutter" },
-    { value: "4", label: "Flutter projects built" },
-    { value: "7", label: "feature modules owned in PlantDoctor" }
-  ],
   about: [
     "I'm a Flutter developer with 2+ years of hands-on experience building complete cross-platform mobile applications with Flutter and Dart.",
     "I structure apps with Clean Architecture and SOLID principles, manage state with Cubit and BLoC, and integrate REST APIs and Firebase. I also design offline-first apps with Hive and Cloud Firestore synchronization.",

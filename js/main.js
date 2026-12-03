@@ -3,17 +3,22 @@ document.addEventListener("DOMContentLoaded",()=>{
   const P=window.PROFILE,S=window.SKILLS,J=window.PROJECTS;
   const $=id=>document.getElementById(id);
 
+  const run=(label,fn)=>{try{fn()}catch(e){console.error("Could not render "+label,e)}};
+  run("profile",()=>{
   $("hero-stack").innerHTML=P.heroStack.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
-  $("facts").innerHTML=P.facts.map(f=>`<div class="fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("");
   $("about-text").innerHTML=P.about.map(t=>`<p>${esc(t)}</p>`).join("");
   $("about-points").innerHTML=P.aboutPoints.map(t=>`<li>${icon("check")}<span>${esc(t)}</span></li>`).join("");
 
+  });
+  run("skills",()=>{
   $("skills-grid").innerHTML=S.map(c=>`
     <article class="card skill-card">
       <h3>${icon(c.icon)}${esc(c.title)}</h3>
       <div class="tags">${c.items.map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</div>
     </article>`).join("");
 
+  });
+  run("projects",()=>{
   const link=(p)=>asset(`projects/${p.slug}/index.html`);
   const tags=(p,n)=>p.stack.slice(0,n||99).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
   const hero=J.find(p=>p.featured)||J[0];
@@ -33,7 +38,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         <p class="meta-line" style="margin-top:4px">I built the complete Flutter app. The AI model, RAG system, backend, and dashboard were built by teammates.</p>
         <div class="project-actions">
           <a class="btn btn-primary" href="${link(hero)}">Read case study ${icon("arrow")}</a>
-          ${hero.github?`<a class="btn btn-ghost" href="${esc(hero.github)}" target="_blank" rel="noopener noreferrer">${icon("github")} GitHub</a>`:""}
+          ${hero.github?`<a class="btn btn-ghost" href="${esc(hero.github)}" target="_blank" rel="noopener noreferrer">${icon("github")} ${esc(hero.githubLabel||"GitHub")}</a>`:""}
         </div>
       </div>
     </article>`;
@@ -51,6 +56,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     </a>`).join("");
   $("projects-list").innerHTML=featured+`<div class="project-grid">${cards}</div>`;
 
+  });
+  run("profile details",()=>{
   $("eng-grid").innerHTML=P.engineering.map(e=>`
     <article class="card eng-card"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><div class="ex">${esc(e.example)}</div></article>`).join("");
 
@@ -58,6 +65,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   $("edu-grid").innerHTML=`
     <article class="card edu-card"><span class="date">${esc(ed.date)}</span><h3>${esc(ed.degree)}</h3><p>${esc(ed.school)}</p><p>${esc(ed.detail)}</p></article>
     <article class="card edu-card"><span class="date">${esc(tr.date)}</span><h3>${esc(tr.name)}</h3><p>${esc(tr.org)}</p><p style="margin-top:10px">Languages: ${P.languages.map(l=>esc(l.name+" ("+l.level+")")).join(", ")}</p></article>`;
+
+  });
 
   // Highlight current section in nav
   const links=[...document.querySelectorAll('#nav-links a[href^="#"]')];
