@@ -254,3 +254,12 @@ body.lb-lock{overflow:hidden}
 .lb.zoomed .lb-fig figcaption{opacity:0;pointer-events:none}
 .lb.loading .lb-fig img{opacity:.45;transition:opacity .15s}
 .lb-fig img{transition:opacity .15s}
+
+/* Page change: a 150 ms crossfade done by the browser (cross-document view transitions).
+   No JavaScript and no wait before navigating. Browsers without support just load the page.
+   The nav keeps its own layer so it stays put while the content fades. */
+@view-transition{navigation:auto}
+.nav{view-transition-name:site-nav}
+::view-transition-group(root){animation-duration:.15s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.15s;animation-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
