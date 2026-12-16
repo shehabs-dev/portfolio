@@ -54,11 +54,11 @@ window.PROJECTS = [
     featured: true,
     name: "PlantDoctor",
     // tagline: one line under the title on the case-study page.
-    tagline: "AI-Powered Plant Disease Monitoring Platform",
+    tagline: "AI-powered plant disease monitoring platform",
     // short: 1-2 sentences shown on the home-page card.
     short: "Offline-first Flutter app that diagnoses plant diseases on-device and syncs reports when connectivity returns.",
     // period: dates as written in your CV.
-    period: "Oct 2025 – Jul 2026",
+    period: "Oct 2025 to Jul 2026",
     role: "Flutter Developer",
     // team: who you worked with. Use null to hide it.
     team: "Team of four developers (graduation project)",
@@ -104,12 +104,12 @@ window.PROJECTS = [
     },
     // features: "What I implemented" bullet list. Start each with a verb. Match your CV.
     features: [
-      "Developed the complete Flutter app, organized into 7 feature modules using Clean Architecture and Cubit",
-      "Integrated an on-device TensorFlow Lite model that recognizes 33 plant classes across 10 crops and returns the disease name and confidence score without internet",
-      "Integrated the team's RAG service to show disease information, treatment, and prevention guidance when connectivity is available",
-      "Built an offline-first architecture with Hive, Firestore offline persistence, and a report queue that syncs to Cloud Firestore when connectivity returns",
-      "Implemented Firebase Authentication and location-based disease reporting with user permission",
-      "Uploaded report images through Cloudinary",
+      "Wrote the whole Flutter app as 7 feature modules on Clean Architecture and Cubit",
+      "Ran the TensorFlow Lite model on the device. It recognizes 33 plant classes across 10 crops and returns the disease name and a confidence score with no internet",
+      "Connected the team's RAG service, which shows disease information, treatment and prevention guidance when the device is online",
+      "Made the app offline-first with Hive, Firestore offline persistence and a report queue that syncs to Cloud Firestore when connectivity returns",
+      "Added Firebase Authentication and location-based disease reports, with the user's permission",
+      "Report images upload through Cloudinary",
       "Set up GitHub Actions to build the release APK on every push and publish it to GitHub Releases",
       "Delivered tester updates over the air with Shorebird",
       "Collaborated through Git and GitHub, including pull requests"
@@ -162,14 +162,14 @@ window.PROJECTS = [
     demo: null,
     cover: "assets/images/projects/covers/store.webp",
     overview: "A Flutter e-commerce application built during the HumaVolve Flutter training program. The UI was provided; my work was connecting it to the DummyJSON REST API and structuring the code with Clean Architecture.",
-    problem: "Turn a static UI into a working store: real authentication, paginated product loading, and shareable product links, in a codebase that stays easy to extend.",
+    problem: "Turn a static UI into a working store with authentication, paginated product loading and shareable product links, in a codebase that is easy to extend.",
     solution: "Data, domain, and presentation layers with seven use cases, Cubit for state, and GetIt for injection. Dio handles the API, Secure Storage keeps the session, and GoRouter handles product deep links.",
     features: [
       "Connected the provided UI to the DummyJSON REST API with Dio for sign-in, sign-up, and product loading",
       "Stored tokens in secure storage to restore the session at launch",
       "Applied Clean Architecture with data, domain, and presentation layers and 7 use cases, using Cubit and GetIt",
-      "Implemented infinite-scroll pagination with limit/offset queries, end-of-list detection, and a load-more error state",
-      "Added product deep links using GoRouter routes and an Android intent filter, plus link sharing"
+      "Wrote infinite-scroll pagination with limit/offset queries, end-of-list detection and a load-more error state",
+      "Added product deep links with GoRouter routes and an Android intent filter, and link sharing"
     ],
     decisions: [
       { title: "Tokens in secure storage", text: "The session is restored at launch from secure storage rather than plain preferences." },
@@ -194,7 +194,7 @@ window.PROJECTS = [
     name: "Flutter Notes",
     tagline: "Offline rich-text notes in English and Arabic",
     short: "Rich-text editor with local SQLite storage, localization, and light, dark, and system themes.",
-    period: "Jul 2025 – Oct 2025",
+    period: "Jul 2025 to Oct 2025",
     role: "Flutter Developer",
     team: null,
     stack: ["Flutter", "SQLite", "Flutter Quill", "GoRouter", "Localization"],
@@ -207,7 +207,7 @@ window.PROJECTS = [
     features: [
       "Built a rich-text note editor with Flutter Quill supporting formatting and favorites, with GoRouter navigation",
       "Stored notes locally in SQLite for offline access and added English and Arabic localization",
-      "Implemented responsive layouts, adjustable font sizes, and light, dark, and system themes"
+      "Made the layouts responsive, with adjustable font sizes and light, dark and system themes"
     ],
     decisions: [
       { title: "Local-first storage", text: "SQLite keeps every note available offline." },
@@ -244,12 +244,12 @@ window.PROJECTS = [
       "Handled location permissions at launch, with separate dialogs for denied and permanently denied states and a shortcut to the app settings",
       "Added a retry screen when the location cannot be found, and a Lottie loading animation while it is being located",
       "Built a floating search bar with debounced place autocomplete using the Geoapify REST API",
-      "Implemented marker management: tap the map to place a marker, then confirm or cancel it",
-      "Added a recenter button whose icon changes when location services are turned off",
+      "Added marker management: tap the map to place a marker, then confirm or cancel it",
+      "Added a recenter button whose icon changes when location services are off",
       "Used flutter_screenutil for responsive sizing and a custom light theme and font"
     ],
     decisions: [
-      { title: "Stop auto-centering when the user pans", text: "The map follows the user until they drag it, so it never fights their gestures. The recenter button turns following back on." },
+      { title: "Stop auto-centering when the user pans", text: "The map follows the user until they drag it, so it does not fight their gestures. The recenter button turns following back on." },
       { title: "Debounced search", text: "Autocomplete requests wait 500 ms after typing stops, which avoids a request on every keystroke." },
       { title: "Permission states handled separately", text: "A denied permission and a permanently denied one need different next steps, so each has its own dialog." },
       { title: "Location stream errors handled", text: "Errors from the position stream are caught, so a failed location update does not crash the map." },

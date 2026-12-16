@@ -3,21 +3,20 @@ document.addEventListener("DOMContentLoaded",()=>{
   const P=window.PROFILE,S=window.SKILLS,J=window.PROJECTS;
   const $=id=>document.getElementById(id);
 
-  const run=(label,fn)=>{try{fn()}catch(e){console.error("Could not render "+label,e)}};
+  const run=(label,fn,boxId)=>{try{fn()}catch(e){
+    console.error("Could not render "+label,e);
+    const box=boxId&&$(boxId); if(box)box.innerHTML='<p class="load-error">This section could not load. Please refresh the page, or see the CV for the full details.</p>';
+  }};
   run("profile",()=>{
   $("hero-stack").innerHTML=P.heroStack.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
   $("about-text").innerHTML=P.about.map(t=>`<p>${esc(t)}</p>`).join("");
   $("about-points").innerHTML=P.aboutPoints.map(t=>`<li>${icon("check")}<span>${esc(t)}</span></li>`).join("");
 
-  });
+  },"about-text");
   run("skills",()=>{
-  $("skills-grid").innerHTML=S.map(c=>`
-    <article class="card skill-card">
-      <h3>${icon(c.icon)}${esc(c.title)}</h3>
-      <div class="tags">${c.items.map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</div>
-    </article>`).join("");
+  $("skills-grid").innerHTML=S.map(c=>`<div class="skill-row"><dt>${esc(c.title)}</dt><dd>${c.items.map(esc).join(", ")}</dd></div>`).join("");
 
-  });
+  },"skills-grid");
   run("projects",()=>{
   const link=(p)=>asset(`projects/${p.slug}/index.html`);
   const tags=(p,n)=>p.stack.slice(0,n||99).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
@@ -56,7 +55,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     </a>`).join("");
   $("projects-list").innerHTML=featured+`<div class="project-grid">${cards}</div>`;
 
-  });
+  },"projects-list");
   run("profile details",()=>{
   $("eng-grid").innerHTML=P.engineering.map(e=>`
     <article class="card eng-card"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><div class="ex">${esc(e.example)}</div></article>`).join("");
@@ -66,7 +65,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     <article class="card edu-card"><span class="date">${esc(ed.date)}</span><h3>${esc(ed.degree)}</h3><p>${esc(ed.school)}</p><p>${esc(ed.detail)}</p></article>
     <article class="card edu-card"><span class="date">${esc(tr.date)}</span><h3>${esc(tr.name)}</h3><p>${esc(tr.org)}</p><p style="margin-top:10px">Languages: ${P.languages.map(l=>esc(l.name+" ("+l.level+")")).join(", ")}</p></article>`;
 
-  });
+  },"eng-grid");
 
   // Highlight current section in nav
   const links=[...document.querySelectorAll('#nav-links a[href^="#"]')];

@@ -10,12 +10,12 @@ window.PROFILE = {
   cv: "assets/files/Shehab_Saber_CV.pdf",
   heroStack: ["Flutter", "Dart", "Cubit / BLoC", "Clean Architecture", "MVVM", "REST APIs", "Firebase", "TensorFlow Lite"],
   about: [
-    "I'm a Flutter developer with 2+ years of hands-on experience building complete cross-platform mobile applications with Flutter and Dart.",
-    "I structure apps with Clean Architecture and SOLID principles, manage state with Cubit and BLoC, and integrate REST APIs and Firebase. I also design offline-first apps with Hive and Cloud Firestore synchronization.",
-    "In my graduation project, PlantDoctor, I owned the complete Flutter app of a four-developer team and worked with AI, backend, and frontend teammates through Git and GitHub pull requests."
+    "I'm a Flutter developer in Assiut, Egypt. I build cross-platform mobile apps from the first screen to the release build, including the architecture, state management and API integration.",
+    "My apps follow Clean Architecture and SOLID, with repository, dependency injection and MVVM patterns, and I manage state with Cubit and BLoC. On the data side I work with REST APIs, Firebase, and offline-first storage in Hive and Cloud Firestore.",
+    "PlantDoctor, a plant-disease app, was built by a team of four. I owned the whole Flutter app and worked with the AI, backend and frontend teammates through Git and GitHub pull requests."
   ],
   aboutPoints: [
-    "Complete Flutter apps, from architecture to release builds",
+    "Whole apps: architecture, features and release builds",
     "Clean Architecture, feature-based structure, repository pattern",
     "Cubit / BLoC state management and dependency injection with GetIt",
     "REST API integration with Dio and token-based authentication",
@@ -34,8 +34,8 @@ window.PROFILE = {
       example: "PlantDoctor"
     },
     {
-      title: "Predictable loading states",
-      text: "Infinite scroll uses limit/offset queries with end-of-list detection and an explicit load-more error state, so a failed page never breaks the list.",
+      title: "Pagination and loading states",
+      text: "Infinite-scroll pagination uses limit/offset queries with end-of-list detection and an explicit load-more error state, so a failed page never breaks the list.",
       example: "E-Commerce"
     },
     {
