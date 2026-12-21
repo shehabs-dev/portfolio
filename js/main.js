@@ -34,7 +34,6 @@ document.addEventListener("DOMContentLoaded",()=>{
         <div class="metrics">${(hero.metrics||[]).map(m=>`<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>
         <div class="meta-line"><span>${esc(hero.role)}</span><span>${esc(hero.period)}</span><span>${esc(hero.team||"")}</span></div>
         <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px">${tags(hero)}</div>
-        <p class="meta-line" style="margin-top:4px">I built the complete Flutter app. The AI model, RAG system, backend, and dashboard were built by teammates.</p>
         <div class="project-actions">
           <a class="btn btn-primary" href="${link(hero)}">Read case study ${icon("arrow")}</a>
           ${hero.github?`<a class="btn btn-ghost" href="${esc(hero.github)}" target="_blank" rel="noopener noreferrer">${icon("github")} ${esc(hero.githubLabel||"GitHub")}</a>`:""}
@@ -61,9 +60,13 @@ document.addEventListener("DOMContentLoaded",()=>{
     <article class="card eng-card"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><div class="ex">${esc(e.example)}</div></article>`).join("");
 
   const ed=P.education,tr=P.training;
+  const head=(i,label)=>`<div class="edu-head"><span class="edu-icon">${icon(i)}</span><span class="edu-label">${label}</span></div>`;
   $("edu-grid").innerHTML=`
-    <article class="card edu-card"><span class="date">${esc(ed.date)}</span><h3>${esc(ed.degree)}</h3><p>${esc(ed.school)}</p><p>${esc(ed.detail)}</p></article>
-    <article class="card edu-card"><span class="date">${esc(tr.date)}</span><h3>${esc(tr.name)}</h3><p>${esc(tr.org)}</p><p style="margin-top:10px">Languages: ${P.languages.map(l=>esc(l.name+" ("+l.level+")")).join(", ")}</p></article>`;
+    <article class="card edu-card">${head("cap","Education")}<h3>${esc(ed.degree)}</h3><p>${esc(ed.school)}</p>
+      <ul class="edu-facts">${ed.detail.split(" · ").map(d=>`<li>${esc(d)}</li>`).join("")}</ul><span class="date">${esc(ed.date)}</span></article>
+    <article class="card edu-card">${head("code","Training")}<h3>${esc(tr.name)}</h3><p>${esc(tr.org)}</p><span class="date">${esc(tr.date)}</span></article>
+    <article class="card edu-card">${head("globe","Languages")}
+      <dl class="edu-langs">${P.languages.map(l=>`<div><dt>${esc(l.name)}</dt><dd>${esc(l.level)}</dd></div>`).join("")}</dl></article>`;
 
   },"eng-grid");
 

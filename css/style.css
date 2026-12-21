@@ -122,10 +122,24 @@ section{padding:88px 0}
 .eng-card .ex{margin-top:14px;font-family:var(--mono);font-size:.82rem;color:var(--accent)}
 
 /* Education */
-.edu-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-.edu-card h3{font-size:1.05rem;margin:6px 0 4px}
+.edu-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+.edu-card{display:flex;flex-direction:column;align-items:flex-start}
+.edu-card.card{border-top:3px solid var(--accent)}
+.edu-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.edu-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent)}
+.edu-icon .icon{width:22px;height:22px}
+.edu-label{font-weight:600;font-size:.9rem;color:var(--accent)}
+.edu-card h3{font-size:1.05rem;line-height:1.4;margin:0 0 6px}
 .edu-card p{color:var(--muted);font-size:.93rem}
-.edu-card .date{font-family:var(--mono);font-size:.82rem;color:var(--accent)}
+.edu-facts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.edu-facts li{font-size:.85rem;padding:4px 12px;border:1px solid var(--border-2);border-radius:var(--r-pill)}
+.edu-card .date{font-size:.85rem;color:var(--muted);margin-top:auto;padding-top:18px}
+.edu-langs{margin:0;align-self:stretch}
+.edu-langs div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.edu-langs div:first-child{padding-top:0}
+.edu-langs div:last-child{border-bottom:0}
+.edu-langs dt{font-weight:600}
+.edu-langs dd{margin:0;color:var(--muted)}
 
 /* Contact */
 .contact{text-align:center}
@@ -211,15 +225,27 @@ body.lb-lock{overflow:hidden}
 .arch-mine li{font-size:.92rem;color:#c5cee3;padding:5px 0;display:flex;gap:8px}
 .arch-mine li::before{content:"›";color:var(--accent)}
 .arch-note{font-size:.85rem;color:var(--muted);margin-top:14px}
-.next-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.next-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;color:inherit;transition:border-color .2s}
+.next-card:hover{border-color:var(--accent);text-decoration:none}
+.next-card:focus-visible{border-radius:var(--r)}
+.next-card.no-cover{grid-template-columns:1fr}
+.next-card .thumb{aspect-ratio:16/9;background:var(--bg-3)}
+.next-card .thumb img{width:100%;height:100%;object-fit:cover}
+.next-card .body{padding:24px;display:flex;flex-direction:column;gap:8px}
+.next-card .eyebrow{margin:0}
+.next-card h3{font-size:1.25rem}
+.next-card p{color:var(--muted);font-size:.93rem}
+@media (max-width:720px){.next-card{grid-template-columns:1fr}.next-card .body{padding:18px}}
 
 @media (max-width:960px){
-  .hero-grid,.about-grid,.edu-grid,.project-featured,.own-grid,.arch{grid-template-columns:1fr}
+  .hero-grid,.about-grid,.project-featured,.own-grid,.arch{grid-template-columns:1fr}
   .eng-grid{grid-template-columns:repeat(2,1fr)}
   .meta-grid{grid-template-columns:repeat(2,1fr)}
   .hero-visual{max-width:360px}
 }
+@media (min-width:721px) and (max-width:960px){.edu-grid{grid-template-columns:1fr 1fr}.edu-card:first-child{grid-column:1/-1}}
 @media (max-width:720px){
+  .edu-grid{grid-template-columns:1fr}
   section{padding:64px 0}
   .nav .container{gap:0}
   .menu-btn{display:grid;margin-left:auto}
@@ -266,3 +292,14 @@ body.lb-lock{overflow:hidden}
 .load-error{color:var(--muted);padding:16px 0}
 
 @media (max-width:720px){.skill-row{grid-template-columns:1fr}}
+
+/* compact featured card */
+.project-featured{max-width:940px;width:100%;margin-inline:auto;grid-template-columns:1fr 1fr}
+.project-featured .body{padding:24px;gap:10px}
+.project-featured h3{font-size:1.4rem}
+.project-featured .body p{font-size:.94rem}
+.project-featured .metrics{padding:4px 0}
+.project-featured .metrics b{font-size:1.15rem}
+@media (max-width:960px){.project-featured{max-width:560px;grid-template-columns:1fr}}
+@media (max-width:720px){.project-featured .body{padding:18px}}
+.project-featured .btn{padding:10px 14px;font-size:.88rem}

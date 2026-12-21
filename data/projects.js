@@ -61,7 +61,7 @@ window.PROJECTS = [
     period: "Oct 2025 to Jul 2026",
     role: "Flutter Developer",
     // team: who you worked with. Use null to hide it.
-    team: "Team of four developers (graduation project)",
+    team: "Team of four developers",
     // stack: technologies. Cards show the first 4; the case-study page shows all.
     stack: ["Flutter", "Dart", "Cubit", "Firebase", "Cloud Firestore", "Cloudinary", "TensorFlow Lite", "Hive"],
     // github / demo: full URL, or null to hide the button. Only real links.

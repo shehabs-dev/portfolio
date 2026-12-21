@@ -58,7 +58,10 @@ document.addEventListener("DOMContentLoaded",()=>{
         <button class="g-btn g-next" type="button" aria-label="Next screenshot">${icon("arrow")}</button>
       </div>
     </div></section>`;
-  h+=`<section><div class="card next-card"><div><div class="eyebrow">Next project</div><h3>${esc(next.name)}</h3></div><a class="btn btn-ghost" href="${asset("projects/"+next.slug+"/index.html")}">View ${icon("arrow")}</a></div></section></div>`;
+  h+=`<section><a class="next-card${next.cover?"":" no-cover"}" href="${asset("projects/"+next.slug+"/index.html")}">
+    ${next.cover?`<div class="thumb"><img src="${asset(next.cover)}" alt="" width="1200" height="675" loading="lazy"></div>`:""}
+    <div class="body"><div class="eyebrow">Next project</div><h3>${esc(next.name)}</h3><p>${esc(next.short)}</p><span class="card-link">View project ${icon("arrow")}</span></div>
+  </a></section></div>`;
   app.innerHTML=h;
   initGallery();
   initLightbox();

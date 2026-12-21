@@ -20,6 +20,7 @@
     back:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
     external:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    cap:'<path d="m22 9-10-5L2 9l10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/>',
     check:'<path d="M20 6 9 17l-5-5"/>',
     menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
     close:'<path d="M18 6 6 18M6 6l12 12"/>'
