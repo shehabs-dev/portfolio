@@ -303,3 +303,6 @@ body.lb-lock{overflow:hidden}
 @media (max-width:960px){.project-featured{max-width:560px;grid-template-columns:1fr}}
 @media (max-width:720px){.project-featured .body{padding:18px}}
 .project-featured .btn{padding:10px 14px;font-size:.88rem}
+
+/* skills as tags */
+.skill-row dd{display:flex;flex-wrap:wrap;gap:8px}

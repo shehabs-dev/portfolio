@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   },"about-text");
   run("skills",()=>{
-  $("skills-grid").innerHTML=S.map(c=>`<div class="skill-row"><dt>${esc(c.title)}</dt><dd>${c.items.map(esc).join(", ")}</dd></div>`).join("");
+  $("skills-grid").innerHTML=S.map(c=>`<div class="skill-row"><dt>${esc(c.title)}</dt><dd>${c.items.map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</dd></div>`).join("");
 
   },"skills-grid");
   run("projects",()=>{
