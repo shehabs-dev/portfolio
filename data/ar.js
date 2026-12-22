@@ -16,7 +16,7 @@ window.AR = {
     "Flutter Developer": "مطوّر Flutter",
     "Flutter apps, from architecture to release builds.": "أطوّر تطبيقات Flutter، من تنظيم الكود إلى تجهيز نسخ الإصدار.",
     "I build cross-platform mobile apps with Clean Architecture, Cubit and BLoC, and REST or Firebase backends.": "أطوّر تطبيقات موبايل متعددة المنصات باستخدام Flutter، مع الاهتمام ببنية التطبيق وإدارة الحالة والتكامل مع REST APIs وFirebase.",
-    "See my projects": "استعرض مشاريعي",
+    "See my projects": "شاهد أعمالي",
     "Get in touch": "تواصل معي",
     "Email me": "راسلني عبر البريد الإلكتروني",
     "Egypt": "مصر",
