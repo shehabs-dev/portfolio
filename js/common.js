@@ -25,7 +25,7 @@
     menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
     close:'<path d="M18 6 6 18M6 6l12 12"/>'
   };
-  window.icon=(n)=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
+  window.icon=(n)=>`<svg class="icon i-${n}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
   window.esc=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   window.ROOT=window.ROOT||"";
   window.asset=(p)=>p?window.ROOT+p:"";

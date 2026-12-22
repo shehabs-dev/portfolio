@@ -3,9 +3,15 @@ document.addEventListener("DOMContentLoaded",()=>{
   const P=window.PROFILE,S=window.SKILLS,J=window.PROJECTS;
   const $=id=>document.getElementById(id);
 
+  // Keep the homepage structure consistent in both languages.
+  if(window.LANG !== "ar"){
+    const intro=document.querySelector(".hero .intro");
+    if(intro) intro.textContent="I build cross-platform Flutter apps, from app architecture and state management to REST API and Firebase integration.";
+  }
+
   const run=(label,fn,boxId)=>{try{fn()}catch(e){
     console.error("Could not render "+label,e);
-    const box=boxId&&$(boxId); if(box)box.innerHTML='<p class="load-error">This section could not load. Please refresh the page, or see the CV for the full details.</p>';
+    const box=boxId&&$(boxId); if(box)box.innerHTML=`<p class="load-error">${t("This section could not load. Please refresh the page, or see the CV for the full details.")}</p>`;
   }};
   run("profile",()=>{
   $("hero-stack").innerHTML=P.heroStack.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
@@ -25,9 +31,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   const featured=`
     <article class="project-featured">
-      <div class="media ${hero.cover?"media-cover":"media-phones"}"${hero.coverEdge?` style="background:linear-gradient(180deg,${esc(hero.coverEdge[0])} 50%,${esc(hero.coverEdge[1])} 50%)"`:""}>${hero.cover?`<img src="${asset(hero.cover)}" alt="${esc(hero.name)} app screens" width="1200" height="675" loading="lazy">`:(hero.gallery||[]).slice(0,3).map(g=>`<img src="${asset(g.src)}" alt="${esc(hero.name)}: ${esc(g.caption)}" loading="lazy">`).join("")}</div>
+      <div class="media ${hero.cover?"media-cover":"media-phones"}"${hero.coverEdge?` style="background:linear-gradient(180deg,${esc(hero.coverEdge[0])} 50%,${esc(hero.coverEdge[1])} 50%)"`:""}>${hero.cover?`<img src="${asset(hero.cover)}" alt="${esc(hero.name)} ${t("app screens")}" width="1200" height="675" loading="lazy">`:(hero.gallery||[]).slice(0,3).map(g=>`<img src="${asset(g.src)}" alt="${esc(hero.name)}: ${esc(g.caption)}" loading="lazy">`).join("")}</div>
       <div class="body">
-        <span class="badge">Featured project</span>
+        <span class="badge">${t("Featured project")}</span>
         <h3>${esc(hero.name)}</h3>
         <p class="tagline">${esc(hero.tagline)}</p>
         <p>${esc(hero.short)}</p>
@@ -35,7 +41,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         <div class="meta-line"><span>${esc(hero.role)}</span><span>${esc(hero.period)}</span><span>${esc(hero.team||"")}</span></div>
         <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px">${tags(hero)}</div>
         <div class="project-actions">
-          <a class="btn btn-primary" href="${link(hero)}">Read case study ${icon("arrow")}</a>
+          <a class="btn btn-primary" href="${link(hero)}">${t("Read case study")} ${icon("arrow")}</a>
           ${hero.github?`<a class="btn btn-ghost" href="${esc(hero.github)}" target="_blank" rel="noopener noreferrer">${icon("github")} ${esc(hero.githubLabel||"GitHub")}</a>`:""}
         </div>
       </div>
@@ -43,32 +49,34 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   const cards=rest.map(p=>`
     <a class="project-card" href="${link(p)}">
-      <div class="thumb">${p.cover?`<img src="${asset(p.cover)}" alt="${esc(p.name)} preview" width="1200" height="675" loading="lazy">`:""}</div>
+      <div class="thumb">${p.cover?`<img src="${asset(p.cover)}" alt="${esc(p.name)} ${t("preview")}" width="1200" height="675" loading="lazy">`:""}</div>
       <div class="body">
         <h3>${esc(p.name)}</h3>
         <div class="meta-line"><span>${esc(p.period)}</span></div>
         <p>${esc(p.short)}</p>
         <div class="tags">${tags(p,4)}</div>
-        <span class="card-link">View details ${icon("arrow")}</span>
+        <span class="card-link">${t("View details")} ${icon("arrow")}</span>
       </div>
     </a>`).join("");
   $("projects-list").innerHTML=featured+`<div class="project-grid">${cards}</div>`;
 
   },"projects-list");
   run("profile details",()=>{
-  $("eng-grid").innerHTML=P.engineering.map(e=>`
-    <article class="card eng-card"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><div class="ex">${esc(e.example)}</div></article>`).join("");
+  if($("eng-grid")){
+    $("eng-grid").innerHTML=P.engineering.map(e=>`
+      <article class="card eng-card"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><div class="ex">${esc(e.example)}</div></article>`).join("");
+  }
 
   const ed=P.education,tr=P.training;
   const head=(i,label)=>`<div class="edu-head"><span class="edu-icon">${icon(i)}</span><span class="edu-label">${label}</span></div>`;
   $("edu-grid").innerHTML=`
-    <article class="card edu-card">${head("cap","Education")}<h3>${esc(ed.degree)}</h3><p>${esc(ed.school)}</p>
+    <article class="card edu-card">${head("cap",t("Education"))}<h3>${esc(ed.degree)}</h3><p>${esc(ed.school)}</p>
       <ul class="edu-facts">${ed.detail.split(" · ").map(d=>`<li>${esc(d)}</li>`).join("")}</ul><span class="date">${esc(ed.date)}</span></article>
-    <article class="card edu-card">${head("code","Training")}<h3>${esc(tr.name)}</h3><p>${esc(tr.org)}</p><span class="date">${esc(tr.date)}</span></article>
-    <article class="card edu-card">${head("globe","Languages")}
+    <article class="card edu-card">${head("code",t("Training"))}<h3>${esc(tr.name)}</h3><p>${esc(tr.org)}</p><span class="date">${esc(tr.date)}</span></article>
+    <article class="card edu-card">${head("globe",t("Languages"))}
       <dl class="edu-langs">${P.languages.map(l=>`<div><dt>${esc(l.name)}</dt><dd>${esc(l.level)}</dd></div>`).join("")}</dl></article>`;
 
-  },"eng-grid");
+  },"edu-grid");
 
   // Highlight current section in nav
   const links=[...document.querySelectorAll('#nav-links a[href^="#"]')];

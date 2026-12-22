@@ -3,70 +3,71 @@ document.addEventListener("DOMContentLoaded",()=>{
   const J=window.PROJECTS,P=window.PROFILE;
   const i=J.findIndex(p=>p.slug===window.PROJECT_SLUG);
   const app=document.getElementById("app");
-  if(i<0){app.innerHTML=`<section><div class="container"><h1>Project not found</h1><p><a class="chip-link" href="${asset("index.html#projects")}">Back to projects</a></p></div></section>`;return;}
+  if(i<0){app.innerHTML=`<section><div class="container"><h1>${t("Project not found")}</h1><p><a class="chip-link" href="${asset("index.html#projects")}">${t("Back to projects")}</a></p></div></section>`;return;}
   const p=J[i],next=J[(i+1)%J.length];
   document.title=`${p.name} · ${P.shortName}`;
   const list=a=>`<ul class="bullets">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   const links=[
-    p.github&&`<a class="btn btn-primary" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer">${icon("github")} ${esc(p.githubLabel||"View code on GitHub")}</a>`,
-    p.demo&&`<a class="btn btn-ghost" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">${icon("external")} Live demo</a>`
+    p.github&&`<a class="btn btn-primary" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer">${icon("github")} ${esc(p.githubLabel||t("View code on GitHub"))}</a>`,
+    p.demo&&`<a class="btn btn-ghost" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">${icon("external")} ${t("Live demo")}</a>`
   ].filter(Boolean).join("");
 
   let h=`
   <header class="cs-head"><div class="container">
-    <a class="back" href="${asset("index.html#projects")}">${icon("back")} All projects</a>
-    <span class="badge">Case study</span>
+    <a class="back" href="${asset("index.html#projects")}">${icon("back")} ${t("All projects")}</a>
+    <span class="badge">${t("Case study")}</span>
     <h1>${esc(p.name)}</h1>
     <p class="tagline">${esc(p.tagline)}</p>
     <dl class="meta-grid">
-      <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
-      <div><dt>Period</dt><dd>${esc(p.period)}</dd></div>
-      ${p.team?`<div><dt>Team</dt><dd>${esc(p.team)}</dd></div>`:""}
-      <div><dt>Stack</dt><dd>${esc(p.stack.join(", "))}</dd></div>
+      <div><dt>${t("Role")}</dt><dd>${esc(p.role)}</dd></div>
+      <div><dt>${t("Period")}</dt><dd>${esc(p.period)}</dd></div>
+      ${p.team?`<div><dt>${t("Team")}</dt><dd>${esc(p.team)}</dd></div>`:""}
+      <div><dt>${t("Stack")}</dt><dd><bdi dir="ltr">${esc(p.stack.join(", "))}</bdi></dd></div>
     </dl>
     ${links?`<div class="cta-row">${links}</div>`:""}
-    ${p.cover?`<figure class="cs-cover"><img src="${asset(p.cover)}" alt="${esc(p.name)} screens" width="1200" height="675" data-zoom data-caption="${esc(p.name)}" tabindex="0" role="button" aria-label="Open ${esc(p.name)} cover image"></figure>`:""}
+    ${p.cover?`<figure class="cs-cover"><img src="${asset(p.cover)}" alt="${esc(p.name)} ${t("screens")}" width="1200" height="675" data-zoom data-caption="${esc(p.name)}" tabindex="0" role="button" aria-label="${t("Open")} ${esc(p.name)} ${t("cover image")}"></figure>`:""}
   </div></header>
   <div class="container cs-body">
-    <section><h2>Overview</h2><p>${esc(p.overview)}</p></section>
+    <section><h2>${t("Overview")}</h2><p>${esc(p.overview)}</p></section>
     <section><div class="two-col">
-      <div><h3>Problem</h3><p>${esc(p.problem)}</p></div>
-      <div><h3>Solution</h3><p>${esc(p.solution)}</p></div>
+      <div><h3>${t("Problem")}</h3><p>${esc(p.problem)}</p></div>
+      <div><h3>${t("Solution")}</h3><p>${esc(p.solution)}</p></div>
     </div></section>`;
 
-  if(p.ownership){
-    h+=`<section><h2>My role and responsibilities</h2><div class="own-grid">
-      <div class="card own-mine"><h3 class="sr-only">Built by me</h3>${list(p.ownership.mine)}</div>
-      <div class="card"><div class="eyebrow">Built by teammates</div>${p.ownership.teammates.map(t=>`<div class="team-row"><b>${esc(t.who)}</b><span>${esc(t.what)}</span></div>`).join("")}</div>
+  if(p.ownership&&!p.architecture){
+    h+=`<section><h2>${t("My role and responsibilities")}</h2><div class="own-grid">
+      <div class="card own-mine">${list(p.ownership.mine)}</div>
+      <div class="card"><div class="eyebrow">${t("Built by teammates")}</div>${p.ownership.teammates.map(t=>`<div class="team-row"><b>${esc(t.who)}</b><span>${esc(t.what)}</span></div>`).join("")}</div>
     </div></section>`;
   }
   if(p.architecture){
     const a=p.architecture;
-    h+=`<section><h2>System architecture</h2><div class="arch">
+    h+=`<section><h2>${t("My role in the project")}</h2><div class="arch">
       <div class="card arch-mine"><h3>${esc(a.mine.title)}</h3><ul>${a.mine.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
       <div class="arch-others">${a.others.map(o=>`<div class="arch-node"><h3>${esc(o.title)}</h3><span class="owner">${esc(o.owner)}</span><ul>${o.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
     </div><p class="arch-note">${esc(a.note)}</p></section>`;
   }
-  h+=`<section><h2>What I implemented</h2>${list(p.features)}</section>`;
-  h+=`<section><h2>Engineering decisions</h2><div class="decision-grid">${p.decisions.map(d=>`<article class="card"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join("")}</div></section>`;
-  if(p.gallery)h+=`<section><h2>Screenshots</h2>
+  if(!p.architecture)h+=`<section><h2>${t("What I implemented")}</h2>${list(p.features)}</section>`;
+  h+=`<section><h2>${t("Engineering decisions")}</h2><div class="decision-grid">${p.decisions.map(d=>`<article class="card"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></article>`).join("")}</div></section>`;
+  if(p.gallery)h+=`<section><h2>${t("Screenshots")}</h2>
     <div class="gallery-wrap" id="gallery-wrap">
-      <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="${esc(p.name)} screenshots">${p.gallery.map(g=>`<figure><img src="${asset(g.src)}" alt="${esc(p.name)}: ${esc(g.caption)}" width="720" height="1369" loading="lazy" draggable="false" data-zoom data-caption="${esc(g.caption)}" tabindex="0" role="button" aria-label="Open image: ${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
+      <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="${esc(p.name)} ${t("screenshots")}">${p.gallery.map(g=>`<figure><img src="${asset(g.src)}" alt="${esc(p.name)}: ${esc(g.caption)}" width="720" height="1369" loading="lazy" draggable="false" data-zoom data-caption="${esc(g.caption)}" tabindex="0" role="button" aria-label="${t("Open image")}: ${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
       <div class="g-controls">
-        <button class="g-btn g-prev" type="button" aria-label="Previous screenshot">${icon("back")}</button>
+        <button class="g-btn g-prev" type="button" aria-label="${t("Previous screenshot")}">${icon("back")}</button>
         <div class="g-progress" aria-hidden="true"><span></span></div>
-        <button class="g-btn g-next" type="button" aria-label="Next screenshot">${icon("arrow")}</button>
+        <button class="g-btn g-next" type="button" aria-label="${t("Next screenshot")}">${icon("arrow")}</button>
       </div>
     </div></section>`;
   h+=`<section><a class="next-card${next.cover?"":" no-cover"}" href="${asset("projects/"+next.slug+"/index.html")}">
     ${next.cover?`<div class="thumb"><img src="${asset(next.cover)}" alt="" width="1200" height="675" loading="lazy"></div>`:""}
-    <div class="body"><div class="eyebrow">Next project</div><h3>${esc(next.name)}</h3><p>${esc(next.short)}</p><span class="card-link">View project ${icon("arrow")}</span></div>
+    <div class="body"><div class="eyebrow">${t("Next project")}</div><h3>${esc(next.name)}</h3><p>${esc(next.short)}</p><span class="card-link">${t("View project")} ${icon("arrow")}</span></div>
   </a></section></div>`;
   app.innerHTML=h;
   initGallery();
   initLightbox();
 });
 
+const RTL=document.documentElement.dir==="rtl"?-1:1;
 let dragged=false;   // true right after a mouse drag, so a drag does not count as a click
 
 /* Gallery: the current screenshot is centred; arrows, mouse drag, progress bar */
@@ -90,14 +91,14 @@ function initGallery(){
     figs.forEach((f,i)=>f.classList.toggle("is-active",i===a));
     prev.disabled=a<=0; next.disabled=a>=figs.length-1;
     bar.style.width=(100/figs.length)+"%";
-    bar.style.transform=`translateX(${a*100}%)`;
+    bar.style.transform=`translateX(${a*100*RTL}%)`;
   };
   prev.addEventListener("click",()=>goTo(active()-1));
   next.addEventListener("click",()=>goTo(active()+1));
   g.addEventListener("keydown",e=>{
     if(e.target!==g)return;
-    if(e.key==="ArrowRight"){e.preventDefault();goTo(active()+1)}
-    if(e.key==="ArrowLeft"){e.preventDefault();goTo(active()-1)}
+    if(e.key===(RTL<0?"ArrowLeft":"ArrowRight")){e.preventDefault();goTo(active()+1)}
+    if(e.key===(RTL<0?"ArrowRight":"ArrowLeft")){e.preventDefault();goTo(active()-1)}
   });
   g.addEventListener("scroll",()=>requestAnimationFrame(update),{passive:true});
   window.addEventListener("resize",()=>{goTo(active());update()});
@@ -122,11 +123,11 @@ function initGallery(){
 function initLightbox(){
   const imgs=[...document.querySelectorAll("img[data-zoom]")]; if(!imgs.length)return;
   const lb=document.createElement("div");
-  lb.className="lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true"); lb.setAttribute("aria-label","Image viewer");
-  lb.innerHTML=`<button class="lb-btn lb-close" type="button" aria-label="Close image">${icon("close")}</button>
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">${icon("back")}</button>
-    <figure class="lb-fig"><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption></figure>
-    <button class="lb-btn lb-next" type="button" aria-label="Next image">${icon("arrow")}</button>`;
+  lb.className="lb"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true"); lb.setAttribute("aria-label",t("Image viewer"));
+  lb.innerHTML=`<button class="lb-btn lb-close" type="button" aria-label="${t("Close image")}">${icon("close")}</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="${t("Previous image")}">${icon("back")}</button>
+    <figure class="lb-fig"><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-count" dir="ltr"></span></figcaption></figure>
+    <button class="lb-btn lb-next" type="button" aria-label="${t("Next image")}">${icon("arrow")}</button>`;
   document.body.appendChild(lb);
   const big=lb.querySelector("img"),cap=lb.querySelector(".lb-cap"),cnt=lb.querySelector(".lb-count");
   const bPrev=lb.querySelector(".lb-prev"),bNext=lb.querySelector(".lb-next"),bClose=lb.querySelector(".lb-close");
@@ -175,8 +176,8 @@ function initLightbox(){
   document.addEventListener("keydown",e=>{
     if(!lb.classList.contains("open"))return;
     if(e.key==="Escape")close();
-    else if(e.key==="ArrowRight")show(idx+1);
-    else if(e.key==="ArrowLeft")show(idx-1);
+    else if(e.key==="ArrowRight")show(idx+RTL);
+    else if(e.key==="ArrowLeft")show(idx-RTL);
     else if(e.key==="Tab"){ // keep focus inside the viewer
       const f=[...lb.querySelectorAll("button:not([hidden])")],first=f[0],last=f[f.length-1];
       if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
@@ -248,6 +249,6 @@ function initLightbox(){
   lb.addEventListener("touchend",e=>{
     if(e.touches.length)return; const was=multi; multi=false;
     const dx=e.changedTouches[0].clientX-tx;
-    if(!was&&sc===1&&Math.abs(dx)>50&&imgs.length>1)show(idx+(dx<0?1:-1));
+    if(!was&&sc===1&&Math.abs(dx)>50&&imgs.length>1)show(idx+(dx<0?1:-1)*RTL);
   },{passive:true});
 }

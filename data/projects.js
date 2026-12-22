@@ -54,9 +54,9 @@ window.PROJECTS = [
     featured: true,
     name: "PlantDoctor",
     // tagline: one line under the title on the case-study page.
-    tagline: "AI-powered plant disease monitoring platform",
+    tagline: "Offline-first plant disease diagnosis and monitoring",
     // short: 1-2 sentences shown on the home-page card.
-    short: "Offline-first Flutter app that diagnoses plant diseases on-device and syncs reports when connectivity returns.",
+    short: "Flutter app for on-device plant disease diagnosis, with report syncing when a connection is available.",
     // period: dates as written in your CV.
     period: "Oct 2025 to Jul 2026",
     role: "Flutter Developer",
@@ -82,53 +82,30 @@ window.PROJECTS = [
       { value: "10", label: "crops" }
     ],
     // overview / problem / solution: short paragraphs on the case-study page.
-    overview: "PlantDoctor is an AI platform for plant disease detection and monitoring, built for Egyptian farmers. The complete system has a Flutter mobile app, an AI classification model, a RAG system, a backend, and a React monitoring dashboard that shows plant disease distribution across Egypt.",
-    problem: "Farmers need a fast answer when a crop looks sick, often without a reliable connection in the field. Detection has to work offline, and guidance on treatment and prevention should follow when the network is available.",
-    solution: "The Flutter app runs a TensorFlow Lite model on the device and returns the disease name and confidence without internet. When online, it asks the team's RAG service for disease information, treatment, and prevention. Reports are stored locally and synced to the shared backend later.",
-    // ownership: "built by me vs teammates" box. Use it for team projects only.
-    // Delete the whole ownership block for solo projects.
-    ownership: {
-      mine: [
-        "The complete Flutter mobile application and its integrations",
-        "Seven feature modules, including authentication, chat, and reports",
-        "On-device TensorFlow Lite inference integration",
-        "Offline-first storage, report queue, and Firestore sync",
-        "Firebase Authentication, location-based reporting, Cloudinary uploads",
-        "GitHub Actions release builds and Shorebird tester updates"
-      ],
-      teammates: [
-        { who: "AI developer", what: "Classification model and RAG system" },
-        { who: "Backend teammates", what: "Backend services" },
-        { who: "Frontend teammates", what: "React monitoring dashboard" }
-      ]
-    },
-    // features: "What I implemented" bullet list. Start each with a verb. Match your CV.
-    features: [
-      "Wrote the whole Flutter app as 7 feature modules on Clean Architecture and Cubit",
-      "Ran the TensorFlow Lite model on the device. It recognizes 33 plant classes across 10 crops and returns the disease name and a confidence score with no internet",
-      "Connected the team's RAG service, which shows disease information, treatment and prevention guidance when the device is online",
-      "Made the app offline-first with Hive, Firestore offline persistence and a report queue that syncs to Cloud Firestore when connectivity returns",
-      "Added Firebase Authentication and location-based disease reports, with the user's permission",
-      "Report images upload through Cloudinary",
-      "Set up GitHub Actions to build the release APK on every push and publish it to GitHub Releases",
-      "Delivered tester updates over the air with Shorebird",
-      "Collaborated through Git and GitHub, including pull requests"
-    ],
+    overview: "PlantDoctor is a plant-disease monitoring platform for Egyptian farmers. The project combines a Flutter mobile app with an AI model, a RAG service, backend services, and a React dashboard.",
+    problem: "Farmers may have unreliable internet in the field, so disease diagnosis needs to work offline. Treatment guidance and report syncing can use the network when it is available.",
+    solution: "The Flutter app runs the integrated TensorFlow Lite model on-device. It stores reports locally and syncs them when connectivity returns; when online, it connects to the team's RAG service for disease information and treatment guidance.",
     // decisions: "Engineering decisions" cards. title + text (1-2 sentences, why you chose it).
     decisions: [
-      { title: "On-device inference first", text: "Diagnosis needs no network. The model returns a disease name and confidence locally, so the core feature works in the field." },
-      { title: "Report queue with deferred sync", text: "Reports are written locally and queued. They sync to Cloud Firestore when connectivity returns." },
-      { title: "Online-only features degrade gracefully", text: "Treatment and prevention guidance comes from the RAG service and is shown when connectivity is available." },
-      { title: "Feature modules on Clean Architecture", text: "Seven modules, each layered and driven by Cubit, keep authentication, chat, and reports independent of each other." },
-      { title: "Location with consent", text: "Location is attached to disease reports only with user permission." }
+      { title: "On-device diagnosis", text: "I integrated the team's TensorFlow Lite model so the core diagnosis flow does not depend on an internet connection." },
+      { title: "Deferred report sync", text: "Reports are saved locally first and synced with Cloud Firestore when connectivity returns." },
+      { title: "Feature-based architecture", text: "Seven feature modules use separate data, domain, and presentation layers with Cubit to keep app areas independent." },
+      { title: "Location with consent", text: "A report includes the user's location only after permission is granted." }
     ],
     // architecture: diagram of the parts of the system. Mark which part is yours.
     // Optional. Delete the whole block if not needed.
     architecture: {
-      note: "Only the Flutter app column is my work. The other components were built by teammates and are shown for context.",
+      note: "The AI model, RAG service, backend, and React dashboard were built by teammates. This case study focuses on my Flutter app work.",
       mine: {
-        title: "Flutter mobile app (mine)",
-        items: ["7 feature modules, Cubit", "TensorFlow Lite inference", "Hive + Firestore offline persistence", "Report queue and sync", "Firebase Auth, Cloudinary upload"]
+        title: "Flutter mobile app",
+        items: [
+          "Built the Flutter app with seven feature modules using Clean Architecture and Cubit, including authentication, chat, and reports.",
+          "Integrated the team's TensorFlow Lite model for on-device diagnosis across 33 plant classes and 10 crops.",
+          "Connected the app to the team's RAG service for disease information, treatment, and prevention guidance.",
+          "Implemented local report storage with Hive and Firestore offline persistence, followed by sync when connectivity returns.",
+          "Integrated Firebase Authentication, permission-based location, and image uploads through Cloudinary.",
+          "Set up GitHub Actions for release APK builds and used Shorebird to deliver tester updates."
+        ]
       },
       others: [
         { title: "AI classification model", owner: "AI developer", items: ["33 classes, 10 crops", "Packaged as a TensorFlow Lite model"] },
@@ -153,29 +130,27 @@ window.PROJECTS = [
     featured: false,
     name: "E-Commerce App",
     tagline: "Flutter Training Program Project",
-    short: "REST-backed store app with token persistence, infinite scroll, and product deep links.",
+    short: "Connected a provided store UI to the DummyJSON API, adding authentication, pagination, and product deep links.",
     period: "Oct 2026",
     role: "Flutter Developer",
-    team: "HumaVolve Flutter Training Program",
+    team: null,
     stack: ["Flutter", "Dio", "Cubit", "GetIt", "GoRouter", "Secure Storage"],
     github: "https://github.com/shehabs-dev/Ecommerce-Huma-volve",
     demo: null,
     cover: "assets/images/projects/covers/store.webp",
-    overview: "A Flutter e-commerce application built during the HumaVolve Flutter training program. The UI was provided; my work was connecting it to the DummyJSON REST API and structuring the code with Clean Architecture.",
-    problem: "Turn a static UI into a working store with authentication, paginated product loading and shareable product links, in a codebase that is easy to extend.",
-    solution: "Data, domain, and presentation layers with seven use cases, Cubit for state, and GetIt for injection. Dio handles the API, Secure Storage keeps the session, and GoRouter handles product deep links.",
+    overview: "A Flutter storefront built during the HumaVolve training program. The UI was provided; I connected it to the DummyJSON REST API and organized the app with Clean Architecture.",
+    problem: "The provided interface was static; the task was to connect it to live data and make the main store flows work.",
+    solution: "I organized the app into data, domain, and presentation layers, with Cubit for state management and GetIt for dependency injection.",
     features: [
-      "Connected the provided UI to the DummyJSON REST API with Dio for sign-in, sign-up, and product loading",
-      "Stored tokens in secure storage to restore the session at launch",
-      "Applied Clean Architecture with data, domain, and presentation layers and 7 use cases, using Cubit and GetIt",
-      "Wrote infinite-scroll pagination with limit/offset queries, end-of-list detection and a load-more error state",
-      "Added product deep links with GoRouter routes and an Android intent filter, and link sharing"
+      "Connected the provided UI to the DummyJSON REST API with Dio for sign-in, sign-up, and product requests.",
+      "Stored authentication tokens securely and restored the session when the app launches.",
+      "Implemented limit/offset pagination with end-of-list detection and a separate load-more error state.",
+      "Added shareable product links using GoRouter and an Android intent filter."
     ],
     decisions: [
-      { title: "Tokens in secure storage", text: "The session is restored at launch from secure storage rather than plain preferences." },
-      { title: "Explicit pagination states", text: "End-of-list detection and a load-more error state keep infinite scroll predictable." },
-      { title: "One use case per action", text: "Seven use cases isolate business rules from the UI and from Dio." },
-      { title: "Deep links through the router", text: "GoRouter routes and an Android intent filter open a product directly from a shared link." }
+      { title: "Use cases for business actions", text: "Seven focused use cases keep application rules separate from widgets and Dio requests." },
+      { title: "Explicit pagination states", text: "Separating initial loading, loading more, end-of-list, and load-more errors keeps the product list predictable." },
+      { title: "Secure session persistence", text: "Tokens are stored in secure storage rather than plain preferences and are used to restore the session at launch." }
     ],
     gallery: [
       { src: "assets/images/projects/ecommerce/login.webp", caption: "Sign in" },
@@ -192,8 +167,8 @@ window.PROJECTS = [
     slug: "notes",
     featured: false,
     name: "Flutter Notes",
-    tagline: "Offline rich-text notes in English and Arabic",
-    short: "Rich-text editor with local SQLite storage, localization, and light, dark, and system themes.",
+    tagline: "Offline notes with rich-text editing",
+    short: "Flutter notes app with SQLite storage, English and Arabic localization, and customizable themes.",
     period: "Jul 2025 to Oct 2025",
     role: "Flutter Developer",
     team: null,
@@ -201,13 +176,13 @@ window.PROJECTS = [
     github: "https://github.com/shehabs-dev/flutter-notes",
     demo: null,
     cover: "assets/images/projects/covers/notes.webp",
-    overview: "A notes app with a rich-text editor that works fully offline and supports English and Arabic.",
-    problem: "A notes app should work without internet and fit the user's language, theme, and text size.",
-    solution: "Notes are stored locally in SQLite. Flutter Quill provides formatting, GoRouter handles navigation, and the layout adapts to screen size.",
+    overview: "A Flutter notes app with a rich-text editor, local storage, and support for English and Arabic.",
+    problem: "Notes should remain available without internet and adapt to the user's language, text size, and theme preferences.",
+    solution: "I used SQLite for local storage, Flutter Quill for text formatting, and GoRouter for navigation. The layout adapts to different screen sizes.",
     features: [
-      "Built a rich-text note editor with Flutter Quill supporting formatting and favorites, with GoRouter navigation",
-      "Stored notes locally in SQLite for offline access and added English and Arabic localization",
-      "Made the layouts responsive, with adjustable font sizes and light, dark and system themes"
+      "Built a rich-text editor with Flutter Quill, including text formatting and favorites.",
+      "Stored notes in SQLite for offline access and added English and Arabic localization.",
+      "Added responsive layouts, adjustable font sizes, and light, dark, and system theme options."
     ],
     decisions: [
       { title: "Local-first storage", text: "SQLite keeps every note available offline." },
@@ -226,8 +201,8 @@ window.PROJECTS = [
     slug: "mymap",
     featured: false,
     name: "MyMap",
-    tagline: "Map viewer with live location and place search",
-    short: "Flutter map app with live location tracking, place autocomplete search, and tap-to-add markers on OpenStreetMap.",
+    tagline: "Flutter map app with live location and place search",
+    short: "Flutter map app with live location, place search, and user-added markers on OpenStreetMap.",
     period: "2025",
     role: "Flutter Developer",
     team: null,
@@ -236,24 +211,19 @@ window.PROJECTS = [
     githubLabel: "View code on GitHub",
     demo: null,
     cover: "assets/images/projects/covers/mymap.webp",
-    overview: "MyMap is a lightweight Flutter map viewer. It shows the user's live position on OpenStreetMap, lets them search for places, and lets them drop their own markers on the map. It was the first project I published on GitHub.",
-    problem: "A map app depends on device permissions and a live location signal, and both can fail. The app has to ask for permission clearly, recover when location is denied or unavailable, and stay usable while the user pans the map.",
-    solution: "A permission check runs at launch with a loading animation. Once a position is found, the map opens with a live location marker, a floating search bar backed by the Geoapify autocomplete API, and controls to recenter and add markers.",
+    overview: "MyMap is a Flutter map app that displays the user's live position, supports place search, and lets users add markers. It was the first project I published on GitHub.",
+    problem: "Location access can be denied or unavailable. The app needs clear permission handling and a recovery path without interrupting map navigation.",
+    solution: "The app checks location permissions, displays the user's position on OpenStreetMap, and uses the Geoapify API for place autocomplete. Users can recenter the map or add their own markers.",
     features: [
-      "Rendered an interactive OpenStreetMap view with flutter_map and a live location marker driven by the Geolocator position stream",
-      "Handled location permissions at launch, with separate dialogs for denied and permanently denied states and a shortcut to the app settings",
-      "Added a retry screen when the location cannot be found, and a Lottie loading animation while it is being located",
-      "Built a floating search bar with debounced place autocomplete using the Geoapify REST API",
-      "Added marker management: tap the map to place a marker, then confirm or cancel it",
-      "Added a recenter button whose icon changes when location services are off",
-      "Used flutter_screenutil for responsive sizing and a custom light theme and font"
+      "Built an interactive OpenStreetMap view with flutter_map and live location updates from Geolocator.",
+      "Handled denied and permanently denied location permissions, including a route to app settings.",
+      "Added debounced place autocomplete using the Geoapify REST API.",
+      "Implemented tap-to-add map markers and a control to recenter on the user's location."
     ],
     decisions: [
-      { title: "Stop auto-centering when the user pans", text: "The map follows the user until they drag it, so it does not fight their gestures. The recenter button turns following back on." },
-      { title: "Debounced search", text: "Autocomplete requests wait 500 ms after typing stops, which avoids a request on every keystroke." },
-      { title: "Permission states handled separately", text: "A denied permission and a permanently denied one need different next steps, so each has its own dialog." },
-      { title: "Location stream errors handled", text: "Errors from the position stream are caught, so a failed location update does not crash the map." },
-      { title: "Small, focused scope", text: "One map screen with local state keeps the project simple. The larger architecture work is in PlantDoctor and the E-Commerce app." }
+      { title: "Respect manual map movement", text: "Automatic location following stops when the user pans the map; the recenter control lets them resume it." },
+      { title: "Debounced place search", text: "Autocomplete waits 500 ms after typing stops, reducing unnecessary API requests." },
+      { title: "Separate permission states", text: "Denied and permanently denied permissions need different next steps, so the app handles them separately." }
     ],
     gallery: [
       { src: "assets/images/projects/mymap/world-view.webp", caption: "Map with current location" },

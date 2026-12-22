@@ -2,25 +2,21 @@
 window.PROFILE = {
   name: "Shehab Saber Abdallah",
   shortName: "Shehab Saber",
-  location: "Assiut, Egypt",
+  location: "Egypt",
   email: "shehab.saber.dev@gmail.com",
   phone: "+20 111 650 1265",
   github: "https://github.com/shehabs-dev",
   linkedin: "https://linkedin.com/in/shehab-saber-a78746355",
   cv: "assets/files/Shehab_Saber_CV.pdf",
-  heroStack: ["Flutter", "Dart", "Cubit / BLoC", "Clean Architecture", "MVVM", "REST APIs", "Firebase", "TensorFlow Lite"],
+  heroStack: ["Flutter", "Dart", "Cubit / BLoC", "Clean Architecture", "REST APIs", "Firebase", "Hive", "TensorFlow Lite"],
   about: [
-    "I'm a Flutter developer in Assiut, Egypt. I build cross-platform mobile apps from the first screen to the release build, including the architecture, state management and API integration.",
-    "My apps follow Clean Architecture and SOLID, with repository, dependency injection and MVVM patterns, and I manage state with Cubit and BLoC. On the data side I work with REST APIs, Firebase, and offline-first storage in Hive and Cloud Firestore.",
-    "PlantDoctor, a plant-disease app, was built by a team of four. I owned the whole Flutter app and worked with the AI, backend and frontend teammates through Git and GitHub pull requests."
+    "I'm a Flutter developer based in Egypt. I build cross-platform mobile apps with a focus on maintainable code, clear architecture, and reliable integrations.",
+    "I've worked on individual projects and as part of a four-developer team. On PlantDoctor, I built the Flutter mobile app and collaborated with teammates through Git and GitHub pull requests."
   ],
   aboutPoints: [
-    "Whole apps: architecture, features and release builds",
-    "Clean Architecture, feature-based structure, repository pattern",
-    "Cubit / BLoC state management and dependency injection with GetIt",
-    "REST API integration with Dio and token-based authentication",
-    "Offline-first design with Hive, SQLite, and Firestore persistence",
-    "Collaboration in a four-developer team"
+    "Feature-based app structure and Clean Architecture",
+    "REST API and Firebase integration",
+    "Offline data storage and synchronization"
   ],
   engineering: [
     {
@@ -55,7 +51,7 @@ window.PROFILE = {
     }
   ],
   education: {
-    degree: "Bachelor of Commerce, Public Policy Information Systems (PPIS)",
+    degree: "Bachelor of Commerce, Major in Public Policy and Information Systems (PPIS)",
     school: "Faculty of Commerce, Assiut University",
     date: "Graduated June 2026",
     detail: "Grade: Very Good (B+) · GPA 3.13 / 4.0"
