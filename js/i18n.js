@@ -41,7 +41,6 @@
       }));
       const home=!window.PROJECT_SLUG;
       if(home){
-        document.title="Shehab Saber · مطوّر Flutter";
         const d=document.querySelector('meta[name="description"]');
         if(d)d.content="Shehab Saber، مطوّر Flutter من مصر. أعمل على تطوير تطبيقات موبايل باستخدام Flutter، مع التركيز على بنية التطبيقات وإدارة الحالة والتكامل مع REST APIs وFirebase.";
       }else if(window.PROJECT_SLUG){
