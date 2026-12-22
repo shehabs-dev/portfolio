@@ -12,7 +12,7 @@
   --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h))}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
@@ -46,7 +46,7 @@ ul{margin:0;padding:0;list-style:none}
 .menu-btn{display:none;background:none;border:1px solid var(--border-2);color:var(--text);width:42px;height:42px;border-radius:var(--r-sm);cursor:pointer;place-items:center}
 
 /* Sections */
-section{padding:88px 0}
+section{padding:56px 0}
 .section-alt{background:var(--bg-2);border-block:1px solid var(--border)}
 .eyebrow{font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:10px}
 .section-head{margin-bottom:40px;max-width:680px}
@@ -246,7 +246,7 @@ body.lb-lock{overflow:hidden}
 @media (min-width:721px) and (max-width:960px){.edu-grid{grid-template-columns:1fr 1fr}.edu-card:first-child{grid-column:1/-1}}
 @media (max-width:720px){
   .edu-grid{grid-template-columns:1fr}
-  section{padding:64px 0}
+  section{padding:44px 0}
   .eng-grid,.decision-grid,.two-col,.arch-others{grid-template-columns:1fr}
   .project-featured .body{padding:24px}
 }
